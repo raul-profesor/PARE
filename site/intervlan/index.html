@@ -1625,7 +1625,7 @@
 <h2 id="1-enrutamiento-basico">1. Enrutamiento básico</h2>
 <p>Durante el curso ya hemos tratado en detalle el tema de las VLANS, así como su configuración. Demos ahora un paso más y aprendamos como enrutar paquetes entre ellas, estableciendo esta comunicación.</p>
 <p>Incluso después de segmentar una LAN en múltiples subredes y VLAN, generalmente se requiere que las subredes/VLAN puedan comunicarse entre sí (y con redes externas). Si bien el enrutamiento es un concepto de capa 3 y las VLAN son de capa 2, el término enrutamiento entre VLAN se utiliza para referirse al enrutamiento entre subredes en una LAN segmentada mediante VLAN.</p>
-<p>Hasta este punto, todos los diagramas de este capítulo (excepto la figura 12.1, que solo muestra una subred) han mostrado tres enlaces entre R1 y SW1: uno por subred/VLAN. Esta es una opción para el enrutamiento entre VLAN; las interfaces del enrutador se configuran de forma normal y los puertos del switch se configuran como puertos de acceso. La figura 12.9 muestra cómo PC3 (en la VLAN 20) puede comunicarse con PC10 (en la VLAN 10) en este caso.</p>
+<p>Hasta este punto, todos los diagramas han mostrado tres enlaces entre R1 y SW1: uno por subred/VLAN. Esta es una opción para el enrutamiento entre VLAN; las interfaces del enrutador se configuran de forma normal y los puertos del switch se configuran como puertos de acceso. La figura 1 muestra cómo PC3 (en la VLAN 20) puede comunicarse con PC10 (en la VLAN 10) en este caso.</p>
 <figure id="__figura_1">
 <p><img alt="" src="../img/intervlan9.png" /></p>
 <figcaption>
@@ -1651,27 +1651,25 @@
 <span class="normal"><a href="#__codelineno-0-16">16</a></span>
 <span class="normal"><a href="#__codelineno-0-17">17</a></span>
 <span class="normal"><a href="#__codelineno-0-18">18</a></span>
-<span class="normal"><a href="#__codelineno-0-19">19</a></span>
-<span class="normal"><a href="#__codelineno-0-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a>R1(config)# 
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a>interface g0/0                                
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a>R1(config-if)# ip address 172.16.1.1 255.255.255.192      
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>R1(config-if)# no shutdown                                
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a>R1(config-if)# interface g0/1                             
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a>R1(config-if)# ip address 172.16.1.65 255.255.255.192     
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a>R1(config-if)# no shutdown                                
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a>R1(config-if)# interface g0/2                             
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a>R1(config-if)# ip address 172.16.1.129 255.255.255.192    
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a>R1(config-if)# no shutdown                                
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a>SW1(config)# interface g0/1                               
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a>SW1(config-if)# switchport mode access                    
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a>SW1(config-if)# switchport access vlan 10                 
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a>SW1(config-if)# interface g0/2                            
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a>SW1(config-if)# switchport mode access                    
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a>SW1(config-if)# switchport access vlan 20                 
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a>SW1(config-if)# interface g0/3                            
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a>SW1(config-if)# switchport mode access                    
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20"></a>SW1(config-if)# switchport access vlan 30    
+<span class="normal"><a href="#__codelineno-0-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a>R1(config)# interface g0/0                                
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a>R1(config-if)# ip address 172.16.1.1 255.255.255.192      
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a>R1(config-if)# no shutdown                                
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>R1(config-if)# interface g0/1                             
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a>R1(config-if)# ip address 172.16.1.65 255.255.255.192     
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a>R1(config-if)# no shutdown                                
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a>R1(config-if)# interface g0/2                             
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a>R1(config-if)# ip address 172.16.1.129 255.255.255.192    
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a>R1(config-if)# no shutdown                                
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a>SW1(config)# interface g0/1                               
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a>SW1(config-if)# switchport mode access                    
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a>SW1(config-if)# switchport access vlan 10                 
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a>SW1(config-if)# interface g0/2                            
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a>SW1(config-if)# switchport mode access                    
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a>SW1(config-if)# switchport access vlan 20                 
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a>SW1(config-if)# interface g0/3                            
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a>SW1(config-if)# switchport mode access                    
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a>SW1(config-if)# switchport access vlan 30    
 </span></code></pre></div></td></tr></table></div>
 <p>Sin embargo, este método de enrutamiento entre VLAN no es común por la misma razón que no es común conectar switches mediante puertos de acceso: en una LAN con muchas VLAN, pronto se agotarán los puertos físicos disponibles en los dispositivos. En su lugar, generalmente se prefiere una de las siguientes opciones:</p>
 <ul>
@@ -1696,13 +1694,11 @@
 <span class="normal"><a href="#__codelineno-1-2">2</a></span>
 <span class="normal"><a href="#__codelineno-1-3">3</a></span>
 <span class="normal"><a href="#__codelineno-1-4">4</a></span>
-<span class="normal"><a href="#__codelineno-1-5">5</a></span>
-<span class="normal"><a href="#__codelineno-1-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a>SW1(config)# 
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a>interface g0/1
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a>SW1(config-if)# switchport trunk encapsulation dot1q      
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a>SW1(config-if)# switchport mode trunk                     
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a>SW1(config-if)# switchport trunk allowed vlan 10,20,30    
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6"></a>SW1(config-if)# switchport trunk native vlan 999          
+<span class="normal"><a href="#__codelineno-1-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a>SW1(config)# interface g0/1
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a>SW1(config-if)# switchport trunk encapsulation dot1q      
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a>SW1(config-if)# switchport mode trunk                     
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a>SW1(config-if)# switchport trunk allowed vlan 10,20,30    
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a>SW1(config-if)# switchport trunk native vlan 999          
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
@@ -1712,12 +1708,10 @@
 <div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
 <span class="normal"><a href="#__codelineno-2-2">2</a></span>
 <span class="normal"><a href="#__codelineno-2-3">3</a></span>
-<span class="normal"><a href="#__codelineno-2-4">4</a></span>
-<span class="normal"><a href="#__codelineno-2-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a>R1(config)# 
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a>interface g0/0          
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a>R1(config-if)# no shutdown          
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a>R1(config-if)# interface g0/0.10    
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a>R1(config-subif)#                   
+<span class="normal"><a href="#__codelineno-2-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a>R1(config)# interface g0/0          
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a>R1(config-if)# no shutdown          
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a>R1(config-if)# interface g0/0.10    
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a>R1(config-subif)#                   
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
@@ -1744,21 +1738,19 @@ Nota</p>
 <span class="normal"><a href="#__codelineno-4-10">10</a></span>
 <span class="normal"><a href="#__codelineno-4-11">11</a></span>
 <span class="normal"><a href="#__codelineno-4-12">12</a></span>
-<span class="normal"><a href="#__codelineno-4-13">13</a></span>
-<span class="normal"><a href="#__codelineno-4-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a>R1(config-subif)# 
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a>interface g0/0.20                                              
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a>R1(config-subif)# encapsulation dot1q 20                                         
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a>R1(config-subif)# ip address 172.16.1.65 255.255.255.192                         
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a>R1(config-subif)# interface g0/0.30                                              
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a>R1(config-subif)# encapsulation dot1q 30                                         
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a>R1(config-subif)# ip address 172.16.1.129 255.255.255.192                        
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8"></a>R1(config-subif)# do show ip interface brief
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9"></a>Interface                  IP-Address      OK? Method Status                Protocol
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10"></a>GigabitEthernet0/0         unassigned      YES manual up                    up    
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11"></a>GigabitEthernet0/0.10      172.16.1.1      YES manual up                    up   
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12"></a>GigabitEthernet0/0.20      172.16.1.65     YES manual up                    up   
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13"></a>GigabitEthernet0/0.30      172.16.1.129    YES manual up                    up   
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14"></a>. . .
+<span class="normal"><a href="#__codelineno-4-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a>R1(config-subif)# interface g0/0.20                                              
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a>R1(config-subif)# encapsulation dot1q 20                                         
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a>R1(config-subif)# ip address 172.16.1.65 255.255.255.192                         
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a>R1(config-subif)# interface g0/0.30                                              
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a>R1(config-subif)# encapsulation dot1q 30                                         
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a>R1(config-subif)# ip address 172.16.1.129 255.255.255.192                        
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a>R1(config-subif)# do show ip interface brief
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8"></a>Interface                  IP-Address      OK? Method Status                Protocol
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9"></a>GigabitEthernet0/0         unassigned      YES manual up                    up    
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10"></a>GigabitEthernet0/0.10      172.16.1.1      YES manual up                    up   
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11"></a>GigabitEthernet0/0.20      172.16.1.65     YES manual up                    up   
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12"></a>GigabitEthernet0/0.30      172.16.1.129    YES manual up                    up   
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13"></a>. . .
 </span></code></pre></div></td></tr></table></div>
 <p>La configuración de ROAS ya está completa; R1 puede enrutar el tráfico entre las tres subredes/VLAN de la LAN mediante la única conexión troncal física con SW1. Cabe destacar que no realicé ninguna configuración relacionada con la VLAN nativa en el lado de R1 de la conexión; si no se utiliza la VLAN nativa, no es necesario realizar ninguna configuración específica en el router.</p>
 <h4 id="211-configurando-la-vlan-nativa-en-roas">2.1.1. Configurando la VLAN nativa en ROAS</h4>
@@ -1776,40 +1768,36 @@ Nota</p>
 <span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
 <span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
 <span class="normal"><a href="#__codelineno-5-10">10</a></span>
-<span class="normal"><a href="#__codelineno-5-11">11</a></span>
-<span class="normal"><a href="#__codelineno-5-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a>R1(config)# 
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a>interface g0/0                                   
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a>R1(config-if)# no shutdown                                   
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a>R1(config-if)# interface g0/0.10                             
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5"></a>R1(config-subif)# encapsulation dot1q 10 native              
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6"></a>R1(config-subif)# ip address 172.16.1.1 255.255.255.192      
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7"></a>R1(config-subif)# interface g0/0.20                          
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8"></a>R1(config-subif)# encapsulation dot1q 20                     
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9"></a>R1(config-subif)# ip address 172.16.1.65 255.255.255.192     
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10"></a>R1(config-subif)# interface g0/0.30                          
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11"></a>R1(config-subif)# encapsulation dot1q 30                     
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12"></a>R1(config-subif)# ip address 172.16.1.129 255.255.255.192  
+<span class="normal"><a href="#__codelineno-5-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a>R1(config)# interface g0/0                                   
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a>R1(config-if)# no shutdown                                   
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a>R1(config-if)# interface g0/0.10                             
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a>R1(config-subif)# encapsulation dot1q 10 native              
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5"></a>R1(config-subif)# ip address 172.16.1.1 255.255.255.192      
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6"></a>R1(config-subif)# interface g0/0.20                          
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7"></a>R1(config-subif)# encapsulation dot1q 20                     
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8"></a>R1(config-subif)# ip address 172.16.1.65 255.255.255.192     
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9"></a>R1(config-subif)# interface g0/0.30                          
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10"></a>R1(config-subif)# encapsulation dot1q 30                     
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11"></a>R1(config-subif)# ip address 172.16.1.129 255.255.255.192  
 </span></code></pre></div></td></tr></table></div>
 <p>En el siguiente ejemplo, utilizo el segundo método para configurar la VLAN nativa en el enrutador. No configuro una subinterfaz para la VLAN 10, sino que configuro la dirección IP de la VLAN nativa en la propia interfaz G0/0; el comando encapsulation dot1q no es necesario para la VLAN 10 en este caso, aunque sigue siendo necesario en las subinterfaces de las VLAN no nativas (VLAN 20 y 30):</p>
-<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-6-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a>R1(config)# 
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a>interface g0/0                                  
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a>R1(config-if)# no shutdown                                  
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a>R1(config-if)# ip address 172.16.1.1 255.255.255.192        
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a>R1(config-if)# interface g0/0.20                            
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6"></a>R1(config-subif)# encapsulation dot1q 20                    
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7"></a>R1(config-subif)# ip address 172.16.1.65 255.255.255.192    
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8"></a>R1(config-subif)# interface g0/0.30                         
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9"></a>R1(config-subif)# encapsulation dot1q 30                    
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10"></a>R1(config-subif)# ip address 172.16.1.129 255.255.255.192   
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span>
+<span class="normal"><a href="#__codelineno-6-5">5</a></span>
+<span class="normal"><a href="#__codelineno-6-6">6</a></span>
+<span class="normal"><a href="#__codelineno-6-7">7</a></span>
+<span class="normal"><a href="#__codelineno-6-8">8</a></span>
+<span class="normal"><a href="#__codelineno-6-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a>R1(config)# interface g0/0                                  
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a>R1(config-if)# no shutdown                                  
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a>R1(config-if)# ip address 172.16.1.1 255.255.255.192        
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a>R1(config-if)# interface g0/0.20                            
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a>R1(config-subif)# encapsulation dot1q 20                    
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6"></a>R1(config-subif)# ip address 172.16.1.65 255.255.255.192    
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7"></a>R1(config-subif)# interface g0/0.30                         
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8"></a>R1(config-subif)# encapsulation dot1q 30                    
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9"></a>R1(config-subif)# ip address 172.16.1.129 255.255.255.192   
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
@@ -1843,40 +1831,36 @@ Nota</p>
 <span class="normal"><a href="#__codelineno-7-4">4</a></span>
 <span class="normal"><a href="#__codelineno-7-5">5</a></span>
 <span class="normal"><a href="#__codelineno-7-6">6</a></span>
-<span class="normal"><a href="#__codelineno-7-7">7</a></span>
-<span class="normal"><a href="#__codelineno-7-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a>SW1(config)# 
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a>ip routing                                   
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a>SW1(config)# interface vlan 10                            
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4"></a>SW1(config-if)# ip address 172.16.1.1 255.255.255.192     
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5"></a>SW1(config-if)# interface vlan 20                         
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6"></a>SW1(config-if)# ip address 172.16.1.65 255.255.255.192    
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7"></a>SW1(config-if)# interface vlan 30                         
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8"></a>SW1(config-if)# ip address 172.16.1.129 255.255.255.192   
+<span class="normal"><a href="#__codelineno-7-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a>SW1(config)# ip routing                                   
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a>SW1(config)# interface vlan 10                            
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a>SW1(config-if)# ip address 172.16.1.1 255.255.255.192     
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4"></a>SW1(config-if)# interface vlan 20                         
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5"></a>SW1(config-if)# ip address 172.16.1.65 255.255.255.192    
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6"></a>SW1(config-if)# interface vlan 30                         
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7"></a>SW1(config-if)# ip address 172.16.1.129 255.255.255.192   
 </span></code></pre></div></td></tr></table></div>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
 <p>En algunos switches, las interfaces virtuales de switch (SVI) pueden estar deshabilitadas administrativamente por defecto. En ese caso, utilizad el comando <code>no shutdown</code> para habilitar cada SVI.</p>
 </div>
 <p>SW1 ya está listo para enrutar paquetes en la LAN; al igual que un enrutador, SW1 inserta rutas conectadas y locales en su tabla de enrutamiento para cada SVI, por lo que no es necesario configurar rutas estáticas. En el siguiente ejemplo, verifico la tabla de enrutamiento de SW1 con el comando <code>show ip route</code>:</p>
-<p><div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-8-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a>SW1# 
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a>show ip route                                              
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3"></a>. . .
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4"></a>      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5"></a>C        172.16.1.0/26 is directly connected, Vlan10            
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6"></a>L        172.16.1.1/32 is directly connected, Vlan10            
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7"></a>C        172.16.1.64/26 is directly connected, Vlan20           
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8"></a>L        172.16.1.65/32 is directly connected, Vlan20           
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9"></a>C        172.16.1.128/26 is directly connected, Vlan30          
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10"></a>L        172.16.1.129/32 is directly connected, Vlan30     
+<p><div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span>
+<span class="normal"><a href="#__codelineno-8-7">7</a></span>
+<span class="normal"><a href="#__codelineno-8-8">8</a></span>
+<span class="normal"><a href="#__codelineno-8-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a>SW1# show ip route                                              
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a>. . .
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3"></a>      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4"></a>C        172.16.1.0/26 is directly connected, Vlan10            
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5"></a>L        172.16.1.1/32 is directly connected, Vlan10            
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6"></a>C        172.16.1.64/26 is directly connected, Vlan20           
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7"></a>L        172.16.1.65/32 is directly connected, Vlan20           
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8"></a>C        172.16.1.128/26 is directly connected, Vlan30          
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9"></a>L        172.16.1.129/32 is directly connected, Vlan30     
 </span></code></pre></div></td></tr></table></div>
 Para que una interfaz SVI funcione, debe estar en estado activo (consulte las columnas Estado y Protocolo en la salida del comando <code>show ip interface brief</code>), al igual que una interfaz física. Para que una interfaz SVI esté en estado activo, se requieren cuatro condiciones; consulte esta lista si necesita solucionar problemas con una interfaz SVI que no alcanza dicho estado:</p>
 <ol>
@@ -1903,12 +1887,10 @@ Para que una interfaz SVI funcione, debe estar en estado activo (consulte las co
 <div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
 <span class="normal"><a href="#__codelineno-9-2">2</a></span>
 <span class="normal"><a href="#__codelineno-9-3">3</a></span>
-<span class="normal"><a href="#__codelineno-9-4">4</a></span>
-<span class="normal"><a href="#__codelineno-9-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a>SW1# 
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a>show ip interface brief | include Vlan 
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3"></a>Vlan10                 172.16.1.1      YES manual up                    up  
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4"></a>Vlan20                 172.16.1.65     YES manual up                    up    
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5"></a>Vlan30                 172.16.1.129    YES manual up                    up  
+<span class="normal"><a href="#__codelineno-9-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a>SW1# show ip interface brief | include Vlan 
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a>Vlan10                 172.16.1.1      YES manual up                    up  
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3"></a>Vlan20                 172.16.1.65     YES manual up                    up    
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4"></a>Vlan30                 172.16.1.129    YES manual up                    up  
 </span></code></pre></div></td></tr></table></div>
 <p>Para demostrar los requisitos, en el siguiente ejemplo, incumplí un requisito para cada una de las interfaces SVI de las VLAN 10, 20 y 30:</p>
 <ul>
@@ -1933,27 +1915,26 @@ Para que una interfaz SVI funcione, debe estar en estado activo (consulte las co
 <span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
 <span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
 <span class="normal"><a href="#__codelineno-10-10">10</a></span>
-<span class="normal"><a href="#__codelineno-10-11">11</a></span>
-<span class="normal"><a href="#__codelineno-10-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a>SW1(config)# 
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a>no vlan 10                                                        
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a>SW1(config)# interface g1/3                                                    
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4"></a>SW1(config-if)# shutdown                                                       
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5"></a>SW1(config-if)# interface g0/0                                                 
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6"></a>SW1(config-if)# switchport trunk allowed vlan remove 30                        
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7"></a>SW1(config-if)# vlan 20                                                        
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8"></a>SW1(config-vlan)# shutdown                                                     
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9"></a>SW1(config-vlan)# do show ip interface brief | include Vlan
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10"></a>Vlan10                 172.16.1.1      YES manual up                    down      
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11"></a>Vlan20                 172.16.1.65     YES manual up                    down   
-</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12"></a>Vlan30                 172.16.1.129    YES manual up                    down   
+<span class="normal"><a href="#__codelineno-10-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a>SW1(config)# no vlan 10                                                        
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a>SW1(config)# interface g1/3                                                    
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a>SW1(config-if)# shutdown                                                       
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4"></a>SW1(config-if)# interface g0/0                                                 
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5"></a>SW1(config-if)# switchport trunk allowed vlan remove 30                        
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6"></a>SW1(config-if)# vlan 20                                                        
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7"></a>SW1(config-vlan)# shutdown                                                     
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8"></a>SW1(config-vlan)# do show ip interface brief | include Vlan
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9"></a>Vlan10                 172.16.1.1      YES manual up                    down      
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10"></a>Vlan20                 172.16.1.65     YES manual up                    down   
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11"></a>Vlan30                 172.16.1.129    YES manual up                    down   
 </span></code></pre></div></td></tr></table></div>
 <h2 id="4-uso-de-puertos-enrutados-para-conectividad-externa">4. Uso de puertos enrutados para conectividad externa</h2>
 <p>El enrutamiento dentro de una LAN es importante, pero también es esencial para que los hosts de la LAN puedan acceder a redes externas, como internet u otra LAN de la red corporativa. Para proporcionar conectividad externa, es común usar un puerto enrutado en un switch multicapa. Un puerto enrutado es un puerto físico en un switch multicapa configurado para funcionar como la interfaz de un enrutador. En la imagen se muestra cómo el puerto G0/1 de SW1 puede usarse como puerto enrutado, proporcionando conectividad a redes externas a través de R1.</p>
 <figure id="__figura_4">
 <p><img alt="" src="../img/intervlan12.png" /></p>
 <figcaption>
-<p><span class="caption-prefix">Figura 4. </span> SW1, un switch multicapa, utiliza un puerto enrutado (G0/1) para proporcionar conectividad a redes externas (a través de R1, en este caso). Al igual que una interfaz de enrutador, el puerto G0/1 de SW1 está configurado con la dirección IP 172.16.1.193.
-///</p>
+<p><span class="caption-prefix">Figura 4. </span> SW1, un switch multicapa, utiliza un puerto enrutado (G0/1) para proporcionar conectividad a redes externas (a través de R1, en este caso). Al igual que una interfaz de enrutador, el puerto G0/1 de SW1 está configurado con la dirección IP 172.16.1.193.</p>
+</figcaption>
+</figure>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
 <p>El icono de SW1 es nuevo. Los diagramas de red suelen usar un icono como este para representar conmutadores multicapa, diferenciándolos de los conmutadores de capa 2.</p>
@@ -1972,33 +1953,29 @@ Para que una interfaz SVI funcione, debe estar en estado activo (consulte las co
 <span class="normal"><a href="#__codelineno-11-11">11</a></span>
 <span class="normal"><a href="#__codelineno-11-12">12</a></span>
 <span class="normal"><a href="#__codelineno-11-13">13</a></span>
-<span class="normal"><a href="#__codelineno-11-14">14</a></span>
-<span class="normal"><a href="#__codelineno-11-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a>SW1(config)# 
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a>interface g0/1                                         
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3"></a>SW1(config-if)# no switchport                                       
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4"></a>SW1(config-if)# ip address 172.16.1.193 255.255.255.252             
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5"></a>SW1(config-if)# do show ip route
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6"></a>. . .
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7"></a>      172.16.0.0/16 is variably subnetted, 8 subnets, 3 masks
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8"></a>C        172.16.1.0/26 is directly connected, Vlan10
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9"></a>L        172.16.1.1/32 is directly connected, Vlan10
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10"></a>C        172.16.1.64/26 is directly connected, Vlan20
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11"></a>L        172.16.1.65/32 is directly connected, Vlan20
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12"></a>C        172.16.1.128/26 is directly connected, Vlan30
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13"></a>L        172.16.1.129/32 is directly connected, Vlan30
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14"></a>C        172.16.1.192/30 is directly connected, GigabitEthernet0/1  
-</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15"></a>L        172.16.1.193/32 is directly connected, GigabitEthernet0/1  
+<span class="normal"><a href="#__codelineno-11-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a>SW1(config)# interface g0/1                                         
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a>SW1(config-if)# no switchport                                       
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3"></a>SW1(config-if)# ip address 172.16.1.193 255.255.255.252             
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4"></a>SW1(config-if)# do show ip route
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5"></a>. . .
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6"></a>      172.16.0.0/16 is variably subnetted, 8 subnets, 3 masks
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7"></a>C        172.16.1.0/26 is directly connected, Vlan10
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8"></a>L        172.16.1.1/32 is directly connected, Vlan10
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9"></a>C        172.16.1.64/26 is directly connected, Vlan20
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10"></a>L        172.16.1.65/32 is directly connected, Vlan20
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11"></a>C        172.16.1.128/26 is directly connected, Vlan30
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12"></a>L        172.16.1.129/32 is directly connected, Vlan30
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13"></a>C        172.16.1.192/30 is directly connected, GigabitEthernet0/1  
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14"></a>L        172.16.1.193/32 is directly connected, GigabitEthernet0/1  
 </span></code></pre></div></td></tr></table></div>
-<p>SW1 G0/1 ahora es un puerto enrutado con una dirección IP, y SW1 ha agregado rutas conectadas y locales para él, pero SW1 aún no puede reenviar paquetes fuera de la LAN; necesita una o varias rutas hacia destinos externos. Al igual que en un enrutador, se pueden configurar rutas estáticas en un conmutador multicapa o usar un protocolo de enrutamiento dinámico (tema de la parte 4 de este volumen). En el siguiente ejemplo, configuro una ruta predeterminada estática en SW1, usando la dirección IP de R1 como siguiente salto:</p>
-<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
-<span class="normal"><a href="#__codelineno-12-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a>SW1(config)# 
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2"></a>ip route 0.0.0.0 0.0.0.0 172.16.1.194      
+<p>SW1 G0/1 ahora es un puerto enrutado con una dirección IP, y SW1 ha agregado rutas conectadas y locales para él, pero SW1 aún no puede reenviar paquetes fuera de la LAN; necesita una o varias rutas hacia destinos externos. Al igual que en un enrutador, se pueden configurar rutas estáticas en un conmutador multicapa o usar un protocolo de enrutamiento dinámico. En el siguiente ejemplo, configuro una ruta predeterminada estática en SW1, usando la dirección IP de R1 como siguiente salto:</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a>SW1(config)# ip route 0.0.0.0 0.0.0.0 172.16.1.194      
 </span></code></pre></div></td></tr></table></div>
 <p>Ahora que SW1 dispone de una ruta a redes externas, puede proporcionar conectividad entre la LAN y las redes externas, así como entre las subredes/VLAN de la LAN. La imagen muestra la lógica interna de cómo SW1 puede reenviar un paquete desde un host de la LAN hacia un destino externo; el puerto enrutado de SW1 (G0/1) proporciona conectividad desde el enrutador interno a R1.</p>
-<figure id="__figura_4_1">
+<figure id="__figura_5">
 <p><img alt="" src="../img/intervlan13.png" /></p>
 <figcaption>
-<p><span class="caption-prefix">Figura 4.1. </span> Un host de la LAN envía un paquete a un destino externo, enrutado por SW1. G0/1 es un puerto enrutado que conecta el enrutador interno de SW1 con R1.</p>
+<p><span class="caption-prefix">Figura 5. </span> Un host de la LAN envía un paquete a un destino externo, enrutado por SW1. G0/1 es un puerto enrutado que conecta el enrutador interno de SW1 con R1.</p>
 </figcaption>
 </figure>
 <h2 id="5-resumen">5. Resumen</h2>
@@ -2076,8 +2053,6 @@ Para que una interfaz SVI funcione, debe estar en estado activo (consulte las co
 <p>Si utilizáis la VLAN nativa sobre el enlace troncal ROAS, utilizad el comando <code>encapsulation dot1q vlan-id native</code> en la subinterfaz de la VLAN nativa. O bien, configurad la dirección IP de la VLAN nativa en la interfaz física (el comando <code>encapsulation dot1q</code> no es necesario en la interfaz física).</p>
 </li>
 </ul>
-</figcaption>
-</figure>
 
   
 

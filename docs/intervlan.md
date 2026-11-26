@@ -11,7 +11,7 @@ Durante el curso ya hemos tratado en detalle el tema de las VLANS, así como su 
 
 Incluso después de segmentar una LAN en múltiples subredes y VLAN, generalmente se requiere que las subredes/VLAN puedan comunicarse entre sí (y con redes externas). Si bien el enrutamiento es un concepto de capa 3 y las VLAN son de capa 2, el término enrutamiento entre VLAN se utiliza para referirse al enrutamiento entre subredes en una LAN segmentada mediante VLAN.
 
-Hasta este punto, todos los diagramas de este capítulo (excepto la figura 12.1, que solo muestra una subred) han mostrado tres enlaces entre R1 y SW1: uno por subred/VLAN. Esta es una opción para el enrutamiento entre VLAN; las interfaces del enrutador se configuran de forma normal y los puertos del switch se configuran como puertos de acceso. La figura 12.9 muestra cómo PC3 (en la VLAN 20) puede comunicarse con PC10 (en la VLAN 10) en este caso.
+Hasta este punto, todos los diagramas han mostrado tres enlaces entre R1 y SW1: uno por subred/VLAN. Esta es una opción para el enrutamiento entre VLAN; las interfaces del enrutador se configuran de forma normal y los puertos del switch se configuran como puertos de acceso. La figura 1 muestra cómo PC3 (en la VLAN 20) puede comunicarse con PC10 (en la VLAN 10) en este caso.
 
 ![](img/intervlan9.png)
 
@@ -22,8 +22,7 @@ PC3 (en VLAN 20) envía un paquete a PC10 (en VLAN 10). (1) PC3 envía el paquet
 Los siguientes ejemplos muestran cómo se pueden configurar R1 y SW1 para habilitar el enrutamiento entre VLAN de esta manera:
 
 ```linenums="1"
-R1(config)# 
-interface g0/0                                
+R1(config)# interface g0/0                                
 R1(config-if)# ip address 172.16.1.1 255.255.255.192      
 R1(config-if)# no shutdown                                
 R1(config-if)# interface g0/1                             
@@ -67,8 +66,7 @@ PC3 (en la VLAN 20) envía un paquete a PC10 (en la VLAN 10), y el paquete se en
 Veamos cómo configurar ROAS. El lado de la conexión de SW1 es un puerto troncal, tal como lo configuramos anteriormente. En el siguiente ejemplo, configuro SW1 G0/1 como puerto troncal, permito solo las VLAN necesarias y cambio la VLAN nativa a una VLAN no utilizada:
 
 ```linenums="1"
-SW1(config)# 
-interface g0/1
+SW1(config)# interface g0/1
 SW1(config-if)# switchport trunk encapsulation dot1q      
 SW1(config-if)# switchport mode trunk                     
 SW1(config-if)# switchport trunk allowed vlan 10,20,30    
@@ -81,8 +79,7 @@ SW1(config-if)# switchport trunk native vlan 999
 A continuación, configuraremos R1; aquí utilizaremos algunos comandos nuevos. Para configurar una subinterfaz, utilizad el comando `interface` seguido del nombre de la interfaz, un punto y un número que la identifique, como `interface g0/0.10`. Esto os llevará al modo de configuración de subinterfaz. En el siguiente ejemplo, habilito la interfaz G0/0 de R1 y luego ingreso al modo de configuración de subinterfaz para la subinterfaz G0/0.10. Observad que el indicador de comandos cambia a `R1(config-subif)#`.
 
 ```linenums="1"
-R1(config)# 
-interface g0/0          
+R1(config)# interface g0/0          
 R1(config-if)# no shutdown          
 R1(config-if)# interface g0/0.10    
 R1(config-subif)#                   
@@ -106,8 +103,7 @@ El número utilizado para identificar la subinterfaz (el .10 en G0/0.10) no tien
 En el siguiente ejemplo, configuro dos subinterfaces más: una para la VLAN 20 y otra para la VLAN 30. A continuación, lo confirmo con el comando `show ip interface brief`. Observe que la interfaz G0/0 en sí misma no tiene una dirección IP. Más bien, las tres subinterfaces virtuales tienen direcciones IP y envían y reciben tráfico a través de la interfaz física G0/0:
 
 ```linenums="1"
-R1(config-subif)# 
-interface g0/0.20                                              
+R1(config-subif)# interface g0/0.20                                              
 R1(config-subif)# encapsulation dot1q 20                                         
 R1(config-subif)# ip address 172.16.1.65 255.255.255.192                         
 R1(config-subif)# interface g0/0.30                                              
@@ -135,8 +131,7 @@ Configure la dirección IP de la VLAN nativa en la interfaz física, no en una s
 Veamos ambos métodos. En el siguiente ejemplo, se muestra nuevamente la configuración ROAS, esta vez configurando la VLAN 10 como VLAN nativa mediante la adición de la palabra clave `native` al comando `encapsulation dot1q`. Por lo demás, las configuraciones son idénticas a los ejemplos anteriores.
 
 ```linenums="1"
-R1(config)# 
-interface g0/0                                   
+R1(config)# interface g0/0                                   
 R1(config-if)# no shutdown                                   
 R1(config-if)# interface g0/0.10                             
 R1(config-subif)# encapsulation dot1q 10 native              
@@ -152,8 +147,7 @@ R1(config-subif)# ip address 172.16.1.129 255.255.255.192
 En el siguiente ejemplo, utilizo el segundo método para configurar la VLAN nativa en el enrutador. No configuro una subinterfaz para la VLAN 10, sino que configuro la dirección IP de la VLAN nativa en la propia interfaz G0/0; el comando encapsulation dot1q no es necesario para la VLAN 10 en este caso, aunque sigue siendo necesario en las subinterfaces de las VLAN no nativas (VLAN 20 y 30):
 
 ```linenums="1"
-R1(config)# 
-interface g0/0                                  
+R1(config)# interface g0/0                                  
 R1(config-if)# no shutdown                                  
 R1(config-if)# ip address 172.16.1.1 255.255.255.192        
 R1(config-if)# interface g0/0.20                            
@@ -196,8 +190,7 @@ El primer paso para configurar SW1, como se muestra arriba, es habilitar el enru
 Tras habilitar el enrutamiento IP, el siguiente paso es configurar las SVI de SW1. El comando para configurar una SVI es `interface vlan vlan-id`; a continuación, simplemente configurad una dirección IP en la SVI como si fuera una interfaz de enrutador. A diferencia de la configuración de una subinterfaz de enrutador (donde el identificador de subinterfaz no es relevante), el `vlan-id` especificado en el comando `interface vlan` sí lo es; es lo que indica a qué VLAN está asociada la SVI. En el siguiente ejemplo, habilito el enrutamiento IP y luego configuro las SVI de SW1 para las VLAN 10, VLAN 20 y VLAN 30, con las direcciones IP configuradas en R1 en los ejemplos anteriores:
 
 ```linenums="1"
-SW1(config)# 
-ip routing                                   
+SW1(config)# ip routing                                   
 SW1(config)# interface vlan 10                            
 SW1(config-if)# ip address 172.16.1.1 255.255.255.192     
 SW1(config-if)# interface vlan 20                         
@@ -212,8 +205,7 @@ SW1(config-if)# ip address 172.16.1.129 255.255.255.192
 SW1 ya está listo para enrutar paquetes en la LAN; al igual que un enrutador, SW1 inserta rutas conectadas y locales en su tabla de enrutamiento para cada SVI, por lo que no es necesario configurar rutas estáticas. En el siguiente ejemplo, verifico la tabla de enrutamiento de SW1 con el comando `show ip route`:
 
 ```linenums="1"
-SW1# 
-show ip route                                              
+SW1# show ip route                                              
 . . .
       172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
 C        172.16.1.0/26 is directly connected, Vlan10            
@@ -243,8 +235,7 @@ Para que una interfaz SVI funcione, debe estar en estado activo (consulte las co
 Como muestra el siguiente ejemplo, las SVI de SW1 se encuentran actualmente en estado activo/activo:
 
 ```linenums="1"
-SW1# 
-show ip interface brief | include Vlan 
+SW1# show ip interface brief | include Vlan 
 Vlan10                 172.16.1.1      YES manual up                    up  
 Vlan20                 172.16.1.65     YES manual up                    up    
 Vlan30                 172.16.1.129    YES manual up                    up  
@@ -261,8 +252,7 @@ Para demostrar los requisitos, en el siguiente ejemplo, incumplí un requisito p
 Como resultado, las tres interfaces SVI pasan a un estado de estado activo/inactivo; ya no podrán enrutar paquetes.
 
 ```linenums="1"
-SW1(config)# 
-no vlan 10                                                        
+SW1(config)# no vlan 10                                                        
 SW1(config)# interface g1/3                                                    
 SW1(config-if)# shutdown                                                       
 SW1(config-if)# interface g0/0                                                 
@@ -281,9 +271,10 @@ El enrutamiento dentro de una LAN es importante, pero también es esencial para 
 
 ![](img/intervlan12.png)
 
-//// figura
+/// figura
 SW1, un switch multicapa, utiliza un puerto enrutado (G0/1) para proporcionar conectividad a redes externas (a través de R1, en este caso). Al igual que una interfaz de enrutador, el puerto G0/1 de SW1 está configurado con la dirección IP 172.16.1.193.
 ///
+
 
 !!!note "Nota"
     El icono de SW1 es nuevo. Los diagramas de red suelen usar un icono como este para representar conmutadores multicapa, diferenciándolos de los conmutadores de capa 2.
@@ -291,8 +282,7 @@ SW1, un switch multicapa, utiliza un puerto enrutado (G0/1) para proporcionar co
 Para configurar un puerto enrutado, utilizad el comando `no switchport` en el modo de configuración de interfaz; luego, podréis configurar una dirección IP como en la interfaz de un enrutador. En el siguiente ejemplo, configuro SW1 G0/1 como un puerto enrutado con una dirección IP y luego verifico la tabla de enrutamiento de SW1:
 
 ```linenums="1"
-SW1(config)# 
-interface g0/1                                         
+SW1(config)# interface g0/1                                         
 SW1(config-if)# no switchport                                       
 SW1(config-if)# ip address 172.16.1.193 255.255.255.252             
 SW1(config-if)# do show ip route
@@ -308,11 +298,10 @@ C        172.16.1.192/30 is directly connected, GigabitEthernet0/1
 L        172.16.1.193/32 is directly connected, GigabitEthernet0/1  
 ```
 
-SW1 G0/1 ahora es un puerto enrutado con una dirección IP, y SW1 ha agregado rutas conectadas y locales para él, pero SW1 aún no puede reenviar paquetes fuera de la LAN; necesita una o varias rutas hacia destinos externos. Al igual que en un enrutador, se pueden configurar rutas estáticas en un conmutador multicapa o usar un protocolo de enrutamiento dinámico (tema de la parte 4 de este volumen). En el siguiente ejemplo, configuro una ruta predeterminada estática en SW1, usando la dirección IP de R1 como siguiente salto:
+SW1 G0/1 ahora es un puerto enrutado con una dirección IP, y SW1 ha agregado rutas conectadas y locales para él, pero SW1 aún no puede reenviar paquetes fuera de la LAN; necesita una o varias rutas hacia destinos externos. Al igual que en un enrutador, se pueden configurar rutas estáticas en un conmutador multicapa o usar un protocolo de enrutamiento dinámico. En el siguiente ejemplo, configuro una ruta predeterminada estática en SW1, usando la dirección IP de R1 como siguiente salto:
 
 ```linenums="1"
-SW1(config)# 
-ip route 0.0.0.0 0.0.0.0 172.16.1.194      
+SW1(config)# ip route 0.0.0.0 0.0.0.0 172.16.1.194      
 ```
 
 Ahora que SW1 dispone de una ruta a redes externas, puede proporcionar conectividad entre la LAN y las redes externas, así como entre las subredes/VLAN de la LAN. La imagen muestra la lógica interna de cómo SW1 puede reenviar un paquete desde un host de la LAN hacia un destino externo; el puerto enrutado de SW1 (G0/1) proporciona conectividad desde el enrutador interno a R1.

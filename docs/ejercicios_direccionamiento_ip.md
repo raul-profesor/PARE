@@ -166,7 +166,7 @@ Completa la siguiente tabla.
 
 Asignar direcciones IP válidas a las interfaces de red (interfaz de red = tarjeta de red) que les falte para conseguir que exista comunicación entre los host A, B, C, D, E y F. La máscara en todos los casos será 255.255.224.0. Justifica la respuesta.
 
-![Red de hosts A, B, C, D, E y F conectados en bus, con la dirección 172.33.43.5 asignada al host A](ejercicio9_red.png)
+![Red de hosts A, B, C, D, E y F conectados en bus, con la dirección 172.33.43.5 asignada al host A](img/ejercicio9_red.png)
 
 ---
 
