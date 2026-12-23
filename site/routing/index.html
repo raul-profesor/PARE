@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.0.71">
+      <meta name="generator" content="zensical-0.1.2">
     
     
       
@@ -33,7 +33,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e442bf79.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.ebb7f775.min.css">
       
         
           
@@ -166,9 +166,10 @@
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegación">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -220,9 +221,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Buscar">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
   <button type="button" class="md-search__button">
@@ -1225,6 +1227,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos de las LAN inalámbricas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../routers_y_rutas_estaticas/" class="md-nav__link">
         
   
@@ -1686,7 +1715,7 @@
 <p>Antes de examinar los detalles de cómo los routers reenvían los paquetes IP, vamos a echar un vistazo a los hosts finales que se envían esos paquetes entre sí. Después de que un host prepare un paquete para enviar a otro, debe encapsular ese paquete en una trama; aunque nos estamos centrando en el enrutamiento, un proceso de Capa 3, ¡no os olvidéis de la Capa 2! Los paquetes nunca se envían por el cable (o por ondas de radio) sin ir encapsulados en una trama.</p>
 <p>La dirección MAC de destino de la trama depende de la dirección IP de destino del paquete. Si el paquete va destinado a un host de la misma red que el emisor, la dirección MAC de destino será la del host de destino; en este caso, no hay necesidad de un router. La figura 1 muestra este proceso cuando PC1 envía un paquete a PC2. Las direcciones IP y MAC de destino son las de PC2; no es necesario que R1 enrute el paquete porque el origen y el destino están en la misma red (la red 192.168.1.0/24).</p>
 <figure id="__figura_1">
-<p><img alt="" justify="justify" src="../img/routing_1.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_1.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 1. </span> PC1 (192.168.1.11) envía un paquete a PC2 (192.168.1.12). Como PC1 y PC2 están en la misma red (192.168.1.0/24), PC1 encapsula el paquete en una trama dirigida a la dirección MAC de PC2. PC1 no necesita enviar el paquete a R1 para que lo enrute. Este diagrama asume que PC1 ya conoce la dirección MAC de PC2; si no, PC1 primero enviará una petición ARP para averiguar la dirección MAC de PC2.</p>
 </figcaption>
@@ -1697,7 +1726,7 @@
 </div>
 <p>Por otro lado, si un host final como un PC quiere enviar un paquete a un destino fuera de su red local, debe enviar el paquete a su puerta de enlace predeterminada, el router que proporciona conectividad a otras redes. En la figura 2, R1 es la puerta de enlace predeterminada de la red 192.168.1.0/24. Para que PC1 y PC2 puedan enviar paquetes a destinos fuera de 192.168.1.0/24, deben encapsular el paquete en una trama dirigida a la dirección MAC de la interfaz G0/0 de R1. La figura 2 muestra cómo PC1 envía un paquete a PC3: encapsula el paquete en una trama, dirigida a la dirección MAC de la interfaz G0/0 de R1. R1 reenvía entonces el paquete por su interfaz G0/1, encapsulado en una nueva trama dirigida a la dirección MAC de PC3.</p>
 <figure id="__figura_2">
-<p><img alt="" justify="justify" src="../img/routing_2.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_2.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 2. </span> PC1 (192.168.1.11) envía un paquete a PC3 (192.168.2.11). Como PC1 y PC3 están en redes distintas, PC1 envía el paquete en una trama dirigida a la dirección MAC de su puerta de enlace predeterminada, la de la interfaz G0/0 de R1. R1 reenvía entonces el paquete por su interfaz G0/1, encapsulado en una nueva trama dirigida a la dirección MAC de PC3. Este diagrama asume que PC1 ya conoce la dirección MAC de la G0/0 de R1; si no, PC1 enviará una petición ARP para averiguarla. Del mismo modo, R1 también debe averiguar la dirección MAC de PC3.</p>
 </figcaption>
@@ -1730,7 +1759,7 @@
 <p>Cuando un router recibe una trama destinada a su propia dirección MAC, desencapsulará la trama para examinar el paquete que contiene (si el destino no es su propia dirección MAC, descartará la trama). Si la dirección IP de destino del paquete es su propia dirección IP, seguirá desencapsulando el mensaje, ya que es un mensaje destinado al propio router.</p>
 <p>Sin embargo, si la dirección IP de destino del paquete no es su propia dirección IP, el router intentará enrutar el paquete para reenviarlo hacia el destino del paquete. Para ello, busca la dirección IP de destino del paquete en su tabla de enrutamiento para encontrar una ruta adecuada. Si encuentra una ruta adecuada, reenvía el paquete según esa ruta. Si no, descarta el paquete.</p>
 <figure id="__figura_3">
-<p><img alt="" justify="justify" src="../img/routing_3.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_3.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 3. </span> R1 recibe un paquete de PC1 y lo reenvía a PC3. (1) R1 recibe una trama en su interfaz G0/0. La trama va dirigida a la propia dirección MAC de R1, así que examina el paquete que contiene. (2) R1 busca la dirección IP de destino del paquete en su tabla de enrutamiento. 192.168.2.11 está en la red 192.168.2.0/24, así que selecciona esa ruta para reenviar el paquete. (3) R1 encapsula el paquete en una nueva trama destinada a la dirección MAC de PC3 y lo reenvía por la interfaz especificada por la ruta (G0/1).</p>
 </figcaption>
@@ -1799,7 +1828,7 @@
 <p>Con estas rutas en su tabla de enrutamiento, R1 sabe que para reenviar un paquete a un host con una dirección IP en las redes 192.168.1.0/24 o 192.168.2.0/24, debe enviar el paquete por la interfaz especificada en la ruta en una trama dirigida directamente al host de destino. Vemos esto en la figura 3; la dirección IP de destino del paquete era 192.168.2.11 (PC3), así que R1 reenvió el paquete por la interfaz G0/1 en una trama dirigida a la dirección MAC de PC3.</p>
 <p>La figura 4 muestra cómo la ruta a 192.168.1.0/24 incluye todas las direcciones IP desde 192.168.1.0 hasta 192.168.1.255. La parte de red de la dirección de la ruta es fija, pero la parte de host puede ser cualquier número de 8 bits.</p>
 <figure id="__figura_4">
-<p><img alt="" justify="justify" src="../img/routing_4.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_4.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 4. </span> La dirección IP y la longitud de prefijo (escrita como máscara de red) de la ruta a 192.168.1.0/24. Debido a la longitud de prefijo /24, los tres primeros octetos son fijos (los bits no pueden cambiar). Sin embargo, el último octeto puede ser cualquier número de 8 bits: .1, .11, .100, .179, etc. Esto significa que cualquier paquete con una dirección IP de destino que comience por 192.168.1 puede reenviarse usando esta ruta.</p>
 </figcaption>
@@ -1814,7 +1843,7 @@
 </span></code></pre></div>
 <p>Para especificar la dirección IP exacta de la interfaz, una ruta local usa una longitud de prefijo /32; todos los bits de la máscara de red están a 1. Esto ocurre independientemente de la máscara de red configurada en la interfaz. Por ejemplo, aunque las interfaces de R1 tienen longitudes de prefijo /24, sus rutas locales son /32. La razón es que una ruta local especifica una sola dirección IP. Como dijimos antes, una ruta a 192.168.1.0/24 incluye todas las direcciones IP desde 192.168.1.0 hasta 192.168.1.255; como la longitud de prefijo es /24, el último octeto puede ser cualquier número del 0 al 255. En cambio, una ruta a 192.168.1.1/32 incluye sólo 192.168.1.1, debido a su longitud de prefijo /32; todos los bits se consideran parte de la parte de red y no se pueden cambiar. La figura 5 muestra la dirección IP de la G0/0 de R1 con una longitud de prefijo /32 (escrita como máscara de red).</p>
 <figure id="__figura_5">
-<p><img alt="" justify="justify" src="../img/routing_5.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_5.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 5. </span> La dirección IP de la interfaz G0/0 de R1 y una longitud de prefijo /32 escrita como máscara de red en decimal con puntos y en binario. Con un prefijo de longitud /32, la ruta sólo incluye una única dirección IP (192.168.1.1, en este caso). Un paquete destinado a 192.168.1.2, por ejemplo, no puede usar esta ruta.</p>
 </figcaption>
@@ -1832,7 +1861,7 @@
 </ul>
 <p>Vamos a usar un ejemplo para aclarar ese concepto. La figura 6 muestra el proceso de selección de ruta cuando R1 recibe un paquete dirigido a 192.168.1.1. La dirección IP de destino del paquete coincide con dos rutas en la tabla de enrutamiento de R1, así que selecciona la más específica de las dos.</p>
 <figure id="__figura_6">
-<p><img alt="" justify="justify" src="../img/routing_6.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_6.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 6. </span> R1 recibe un paquete y selecciona la mejor ruta para ese paquete. (1) R1 recibe una trama en su interfaz G0/0. La MAC de destino es la suya, así que la desencapsula y examina el paquete que contiene. (2) La dirección IP de destino del paquete es 192.168.1.1. R1 realiza una búsqueda en la tabla de enrutamiento y encuentra que dos rutas coinciden con la dirección IP de destino del paquete: la ruta conectada a 192.168.1.0/24 y la ruta local a 192.168.1.1/32. R1 selecciona la ruta más específica: 192.168.1.1/32. (3) Como R1 selecciona una ruta local, recibe el paquete para sí mismo; no lo reenvía.</p>
 </figcaption>
@@ -1933,10 +1962,10 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
       

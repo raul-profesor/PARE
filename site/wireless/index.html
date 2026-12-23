@@ -1,0 +1,2618 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://raul-profesor.github.io/PARE/wireless/">
+      
+      
+      
+        <link rel="prev" href="../intervlan/">
+      
+      
+        <link rel="next" href="../routers_y_rutas_estaticas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.2">
+    
+    
+      
+        <title>Fundamentos de las LAN inalámbricas - PARE - Planificación y Administración de Redes y Equipos</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.ebb7f775.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--abstract:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-book-open%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%205v16M20.001%2019A2%202%200%200%200%2022%2017V5a2%202%200%200%200-1.999-2L16%203.002A5%205%200%200%200%2012%205a5%205%200%200%200-4-2H4a2%202%200%200%200-2%202v12a2%202%200%200%200%201.999%202H8a5%205%200%200%201%204%202%205%205%200%200%201%204-2z%22/%3E%3C/svg%3E');--md-admonition-icon--bug:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-bug%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020v-9M14%207a4%204%200%200%201%204%204v3a6%206%200%200%201-12%200v-3a4%204%200%200%201%204-4zM14.12%203.88%2016%202%22/%3E%3Cpath%20d%3D%22M21%2021a4%204%200%200%200-3.81-4M21%205a4%204%200%200%201-3.55%203.97M22%2013h-4M3%2021a4%204%200%200%201%203.81-4M3%205a4%204%200%200%200%203.55%203.97M6%2013H2M8%202l1.88%201.88M9%207.13V6a3%203%200%201%201%206%200v1.13%22/%3E%3C/svg%3E');--md-admonition-icon--danger:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-shield-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2013c0%205-3.5%207.5-7.66%208.95a1%201%200%200%201-.67-.01C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.24-2.72a1.17%201.17%200%200%201%201.52%200C14.51%203.81%2017%205%2019%205a1%201%200%200%201%201%201zM12%208v4M12%2016h.01%22/%3E%3C/svg%3E');--md-admonition-icon--example:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-flask-conical%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M14%202v6a2%202%200%200%200%20.245.96l5.51%2010.08A2%202%200%200%201%2018%2022H6a2%202%200%200%201-1.755-2.96l5.51-10.08A2%202%200%200%200%2010%208V2M6.453%2015h11.094M8.5%202h7%22/%3E%3C/svg%3E');--md-admonition-icon--failure:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-x%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22m15%209-6%206M9%209l6%206%22/%3E%3C/svg%3E');--md-admonition-icon--info:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-info%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M12%2016v-4M12%208h.01%22/%3E%3C/svg%3E');--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-notebook%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2%206h4M2%2010h4M2%2014h4M2%2018h4%22/%3E%3Crect%20width%3D%2216%22%20height%3D%2220%22%20x%3D%224%22%20y%3D%222%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M16%202v20%22/%3E%3C/svg%3E');--md-admonition-icon--question:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-help%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M9.09%209a3%203%200%200%201%205.83%201c0%202-3%203-3%203M12%2017h.01%22/%3E%3C/svg%3E');--md-admonition-icon--quote:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-quote%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M16%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2zM5%203a2%202%200%200%200-2%202v6a2%202%200%200%200%202%202%201%201%200%200%201%201%201v1a2%202%200%200%201-2%202%201%201%200%200%200-1%201v2a1%201%200%200%200%201%201%206%206%200%200%200%206-6V5a2%202%200%200%200-2-2z%22/%3E%3C/svg%3E');--md-admonition-icon--success:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-circle-check%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22m16%209-5.5%205.5L8%2012%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-lightbulb%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5M9%2018h6M10%2022h4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-triangle-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3M12%209v4M12%2017h.01%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Saltar a contenido
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="./.." title="PARE - Planificación y Administración de Redes y Equipos" class="md-header__button md-logo" aria-label="PARE - Planificación y Administración de Redes y Equipos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PARE - Planificación y Administración de Redes y Equipos
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fundamentos de las LAN inalámbricas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
+  <button type="button" class="md-search__button">
+    Buscar
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../UD1dispositivos_de_red/" class="md-tabs__link">
+          
+  
+  Introduccion
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../UD5Switching/" class="md-tabs__link">
+          
+  
+  Switch
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../direccionamientoIP/" class="md-tabs__link">
+          
+  
+  Enrutamiento
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="PARE - Planificación y Administración de Redes y Equipos" class="md-nav__button md-logo" aria-label="PARE - Planificación y Administración de Redes y Equipos" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    PARE - Planificación y Administración de Redes y Equipos
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Introduccion
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Introduccion
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1dispositivos_de_red/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dispositivos de red
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2fisica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Medios de transmisión
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3modeloTCPIP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modelo TCP/IP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD4CiscoCLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cisco IOS CLI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../institut_estandard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Anexo I: IETF, ISO e ITU: Diferencias y Funciones
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Switch
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Switch
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD5Switching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conmutación Ethernet
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VLANS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VLANS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spanning_tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spanning Tree Protocol (STP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SecSwitches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Seguridad en Switches Cisco
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dtp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DTP (Dynamic Trunking Protocol)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet_routers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cheatsheet routers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Conf_ext_seg_sw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laboratorio de seguridad en switches: Configuración de sede.
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Enrutamiento
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Enrutamiento
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../direccionamientoIP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Direccionamiento IPv4
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ejercicios_direccionamiento_ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ejercicios de direccionamiento IP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Enrutamiento
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vida_paquete/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vida del paquete
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subnetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Subnetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intervlan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Enrutamiento intervlan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos de las LAN inalámbricas
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos de las LAN inalámbricas
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-es-el-wi-fi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ¿Qué es el Wi-Fi?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comunicaciones-inalambricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comunicaciones inalámbricas
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comunicaciones inalámbricas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#los-retos-de-las-comunicaciones-inalambricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Los retos de las comunicaciones inalámbricas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hasta-donde-llegan-las-senales-inalambricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ¿Hasta dónde llegan las señales inalámbricas?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comportamiento-de-las-ondas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comportamiento de las ondas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#radiofrecuencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Radiofrecuencia
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Radiofrecuencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amplitud-y-frecuencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Amplitud y frecuencia
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bandas-y-canales-de-rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bandas y canales de RF
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bandas y canales de RF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-banda-de-24-ghz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        La banda de 2,4 GHz
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-banda-de-5-ghz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        La banda de 5 GHz
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-banda-de-6-ghz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        La banda de 6 GHz
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estandares-ieee-80211" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Estándares IEEE 802.11
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estándares IEEE 802.11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#escenario-de-examen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Escenario de examen
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conjuntos-de-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjuntos de servicios
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conjuntos de servicios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conjunto-de-servicios-basico-independiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjunto de servicios básico independiente
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjunto-de-servicios-basico" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjunto de servicios básico
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conjunto de servicios básico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#varios-bss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Varios BSS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sistema-de-distribucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sistema de distribución
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjunto-de-servicios-extendido" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjunto de servicios extendido
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjunto-de-servicios-basico-en-malla" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjunto de servicios básico en malla
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modos-operativos-adicionales-del-ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modos operativos adicionales del AP
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modos operativos adicionales del AP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repetidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Repetidor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#puente-de-grupo-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Puente de grupo de trabajo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#puente-de-exterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Puente de exterior
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Resumen
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../routers_y_rutas_estaticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Enrutamiento estático
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rutas_dinamicas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Enrutamiento dinámico
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RIP_RIPv2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RIP (Routing Information Protocol)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ospf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OSPF (Open Shortest Path First)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acl_estandar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Listas de control de acceso (ACL)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acl_extendida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Listas de control de acceso extendidas (ACL)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NAT (traducción de direcciones de red)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-es-el-wi-fi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ¿Qué es el Wi-Fi?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comunicaciones-inalambricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comunicaciones inalámbricas
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comunicaciones inalámbricas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#los-retos-de-las-comunicaciones-inalambricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Los retos de las comunicaciones inalámbricas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hasta-donde-llegan-las-senales-inalambricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ¿Hasta dónde llegan las señales inalámbricas?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comportamiento-de-las-ondas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comportamiento de las ondas
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#radiofrecuencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Radiofrecuencia
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Radiofrecuencia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#amplitud-y-frecuencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Amplitud y frecuencia
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bandas-y-canales-de-rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bandas y canales de RF
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bandas y canales de RF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-banda-de-24-ghz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        La banda de 2,4 GHz
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-banda-de-5-ghz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        La banda de 5 GHz
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-banda-de-6-ghz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        La banda de 6 GHz
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estandares-ieee-80211" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Estándares IEEE 802.11
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Estándares IEEE 802.11">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#escenario-de-examen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Escenario de examen
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conjuntos-de-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjuntos de servicios
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conjuntos de servicios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conjunto-de-servicios-basico-independiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjunto de servicios básico independiente
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjunto-de-servicios-basico" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjunto de servicios básico
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conjunto de servicios básico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#varios-bss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Varios BSS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sistema-de-distribucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sistema de distribución
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjunto-de-servicios-extendido" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjunto de servicios extendido
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjunto-de-servicios-basico-en-malla" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conjunto de servicios básico en malla
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modos-operativos-adicionales-del-ap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modos operativos adicionales del AP
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modos operativos adicionales del AP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repetidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Repetidor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#puente-de-grupo-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Puente de grupo de trabajo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#puente-de-exterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Puente de exterior
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Resumen
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navegación" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../direccionamientoIP/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Enrutamiento
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="fundamentos-de-las-lan-inalambricas">Fundamentos de las LAN inalámbricas</h1>
+<p>Este capítulo cubre</p>
+<ul>
+<li>Los retos de usar el aire como medio de comunicación</li>
+<li>Las características de la radiofrecuencia</li>
+<li>Los estándares de LAN inalámbricas tal como los define IEEE 802.11</li>
+<li>Cómo conectar dispositivos inalámbricos usando distintos tipos de conjuntos de servicios</li>
+</ul>
+<p>Ya es hora de sacar las comunicaciones de sus ataduras cableadas y explorar un nuevo medio de comunicación: el aire. Así como los cables de par trenzado de cobre y de fibra óptica de vidrio proporcionan un medio para transmitir mensajes codificados mediante electricidad y luz, el aire que os rodea (o, más precisamente, el espacio que os rodea y que casualmente está lleno de aire) proporciona un medio alternativo para transmitir mensajes mediante ondas electromagnéticas.</p>
+<p>En este capítulo y en los tres que lo siguen trataré diversos aspectos de las LAN inalámbricas tal como las define IEEE 802.11, más conocido como Wi-Fi. Este capítulo comienza tratando los conceptos fundamentales de las LAN inalámbricas y la forma en que los dispositivos se comunican mediante ondas de radiofrecuencia.</p>
+<p>Las LAN cableadas tal como las define IEEE 802.3, más conocido como Ethernet, han sido un tema principal de ambos volúmenes de este libro hasta este punto, y con buena razón: Ethernet es la tecnología dominante que se usa en las conexiones de red cableadas modernas. Ethernet define estándares en las Capas 1 y 2 del modelo TCP/IP: los cables físicos, los métodos para codificar las señales de datos a través de estos cables, el formato de trama Ethernet y otras funciones diversas.</p>
+<p>Las LAN inalámbricas están definidas por IEEE 802.11. Al igual que Ethernet, 802.11 define estándares en las Capas 1 y 2 del modelo TCP/IP: las frecuencias precisas que se pueden usar para las LAN inalámbricas, cómo codificar las señales de datos en ondas electromagnéticas a través del aire, el formato de trama 802.11, etc.</p>
+<p>A veces se abrevia <em>wireless LAN</em> como WLAN. Tanto <em>wired</em> como <em>wireless</em> empiezan por W, así que eso puede parecer confuso, pero a una LAN cableada normalmente se le llama simplemente LAN.</p>
+<p>La figura 1 demuestra el papel similar de Ethernet y 802.11: ambos abordan cómo enviar un mensaje a otro dispositivo conectado al mismo medio físico. Gracias a la naturaleza modular del modelo TCP/IP, la Capa 3 y las superiores funcionan exactamente igual independientemente de qué protocolos de Capa 1/2 se usen.</p>
+<figure id="__figura_1">
+<p><img alt="" src="../img/wireless1.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 1. </span> Ethernet y 802.11 cumplen funciones similares: cómo enviar un mensaje a otro dispositivo a través de un medio físico determinado. La Capa 3 y las superiores funcionan exactamente igual, independientemente de los protocolos de Capa 1/2 que se usen.</p>
+</figcaption>
+</figure>
+<h2 id="que-es-el-wi-fi">¿Qué es el Wi-Fi?</h2>
+<p>La mayoría de la gente conoce las LAN inalámbricas 802.11 con el nombre de Wi-Fi. Sin embargo, Wi-Fi no es un nombre oficial usado por el IEEE; es una marca registrada de la Wi-Fi Alliance, una organización que prueba y certifica equipos para verificar el cumplimiento de los estándares 802.11. Una organización cuyos productos superan el proceso de pruebas y certificación puede marcar sus equipos como «Wi-Fi Certified». El objetivo de este proceso es garantizar la interoperabilidad entre dispositivos de distintos fabricantes (aunque el hecho de que un dispositivo no tenga la certificación Wi-Fi no significa necesariamente que sea incompatible con otros dispositivos). En aras de la exactitud, evitaré el nombre Wi-Fi a menos que me refiera específicamente a las certificaciones de la Wi-Fi Alliance.</p>
+<h2 id="comunicaciones-inalambricas">Comunicaciones inalámbricas</h2>
+<h3 id="los-retos-de-las-comunicaciones-inalambricas">Los retos de las comunicaciones inalámbricas</h3>
+<p>Los cables Ethernet de cobre y de fibra óptica son medios delimitados: las señales quedan confinadas en los cables, lo que proporciona una vía controlada para la transmisión de datos. Este límite físico ofrece ciertas ventajas en cuanto a seguridad (sólo el dispositivo del otro extremo del cable recibe la señal) y en cuanto a la consistencia de la señal (la señal es menos susceptible a las interferencias).</p>
+<p>En cambio, el aire que se usa para transmitir señales inalámbricas es un medio no delimitado. A diferencia de las conexiones cableadas, las señales inalámbricas se propagan libremente en el espacio abierto, irradiando en todas direcciones desde la fuente. La naturaleza no delimitada de las comunicaciones inalámbricas da lugar tanto a oportunidades como a retos. Por un lado, permite una mayor movilidad y flexibilidad, ya que los dispositivos no necesitan estar conectados físicamente mediante un cable de red. Sin embargo, también plantea diversos retos. He aquí algunos ejemplos clave:</p>
+<ul>
+<li>Todos los dispositivos que se encuentran dentro del alcance de un dispositivo inalámbrico reciben las señales de ese dispositivo.</li>
+<li>Los dispositivos inalámbricos deben competir por el tiempo al aire.</li>
+<li>Las interferencias de señal pueden ser un problema importante.</li>
+<li>Las comunicaciones inalámbricas están reguladas por diversos organismos internacionales y nacionales.</li>
+<li>Se debe tener en cuenta el área de cobertura de la señal inalámbrica.</li>
+</ul>
+<p>A continuación repasaré cada uno de estos retos. En primer lugar, todos los dispositivos que se encuentran dentro del alcance suficiente de un dispositivo inalámbrico reciben las señales de ese dispositivo. De hecho, a veces se compara la comunicación inalámbrica con la comunicación cableada a través de un hub Ethernet: todos los dispositivos conectados a un hub reciben todas las tramas de los demás dispositivos conectados al hub. La figura 2 muestra esta similitud.</p>
+<p>Esto significa que la privacidad de los datos dentro de una LAN inalámbrica es una preocupación mayor que en una LAN cableada. Por este motivo, las comunicaciones suelen cifrarse, incluso dentro de una LAN; más adelante trataré con más detalle la seguridad de las LAN inalámbricas.</p>
+<figure id="__figura_2">
+<p><img alt="" src="../img/wireless2.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 2. </span> Al igual que las tramas se inundan a todos los dispositivos conectados a un hub, todos los dispositivos dentro del alcance de un dispositivo inalámbrico reciben sus señales.</p>
+</figcaption>
+</figure>
+<p>Otra consecuencia de usar un medio no delimitado es que los dispositivos deben funcionar en modo semidúplex; sólo un dispositivo puede transmitir a la vez, o sus señales colisionarán. Los dispositivos inalámbricos deben competir por el tiempo al aire (<em>airtime</em>): compiten por la oportunidad de transmitir datos a través de un medio compartido. Esta naturaleza semidúplex es un factor importante en por qué las redes inalámbricas a menudo no igualan las velocidades de las redes cableadas que usan switches (que funcionan en modo dúplex completo).</p>
+<p>Mientras que los dispositivos cableados conectados a un hub usan el Acceso múltiple con detección de portadora y detección de colisiones (CSMA/CD) para detectar las colisiones y recuperarse de ellas, los dispositivos inalámbricos usan un protocolo similar llamado Acceso múltiple con detección de portadora y evitación de colisiones (CSMA/CA). La figura 3 muestra una versión simplificada del proceso CSMA/CA. Después de preparar una trama para su transmisión, el dispositivo escucha para comprobar si el canal está libre. Si el canal está ocupado, el dispositivo esperará un periodo de tiempo aleatorio (corto) antes de comprobarlo de nuevo. El dispositivo transmitirá la trama sólo cuando detecte que el canal está libre.</p>
+<figure id="__figura_3">
+<p><img alt="" src="../img/wireless3.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 3. </span> El proceso CSMA/CA. Para evitar colisiones, un dispositivo escucha para asegurarse de que el canal está libre antes de transmitir una trama.</p>
+</figcaption>
+</figure>
+<p>Aunque CSMA/CA intenta evitar las colisiones, si dos dispositivos llegan a transmitir simultáneamente, las tramas pueden colisionar igualmente, lo que da lugar a una señal incoherente. En tal caso, los dispositivos tendrán que retransmitir sus tramas.</p>
+<p>El tercer reto de las comunicaciones inalámbricas es la interferencia de señal, que puede afectar significativamente al rendimiento de la red. Por ejemplo, las LAN inalámbricas de oficinas, casas o apartamentos vecinos que funcionan en los mismos rangos de frecuencia o en rangos que se solapan pueden causar interferencias. La interferencia puede alterar la claridad y la integridad de la señal, lo que provoca errores de transmisión de datos y reduce el rendimiento de la red en la LAN. Gestionar las interferencias es un aspecto crítico del diseño de redes inalámbricas y requiere una selección cuidadosa de los canales.</p>
+<p>No son sólo las otras redes 802.11 las que pueden causar interferencias; otros dispositivos como hornos microondas, teléfonos inalámbricos y dispositivos Bluetooth que funcionan en el mismo rango de frecuencia pueden perturbar las comunicaciones de la LAN inalámbrica.</p>
+<p>Otro reto surge del complejo panorama de las normativas nacionales e internacionales. Cada país tiene su propio organismo regulador, como la Comisión Federal de Comunicaciones (FCC) de Estados Unidos, que regula el uso de las radiofrecuencias y establece estándares para las comunicaciones inalámbricas. Estas normativas son necesarias para gestionar el espectro electromagnético y evitar interferencias entre los distintos tipos de servicios, como las señales de telefonía móvil, las comunicaciones por satélite y las LAN inalámbricas.</p>
+<p>Aunque los organismos internacionales como la Unión Internacional de Telecomunicaciones (ITU) trabajan para coordinar la asignación del espectro de radiofrecuencia entre los países y garantizar un uso coherente, todavía hay diferencias entre países, y cumplir estas normativas es una obligación legal. Por este motivo, el equipo de red inalámbrica que se usa en un país podría estar legalmente prohibido en otro.</p>
+<p>El último reto que consideraré es el área de cobertura de la señal de una LAN inalámbrica. Al igual que en las LAN cableadas se debe tener en cuenta la longitud del cable, en las LAN inalámbricas el área de cobertura es una consideración esencial. A medida que las señales inalámbricas se propagan por el espacio, pierden fuerza; esto se denomina pérdida de trayectoria en el espacio libre (FSPL). Además del FSPL, las señales pueden verse influidas por diversos factores, entre ellos la reflexión en las superficies, la difracción alrededor de los obstáculos, la dispersión debida a las irregularidades del medio y otros.</p>
+<h3 id="hasta-donde-llegan-las-senales-inalambricas">¿Hasta dónde llegan las señales inalámbricas?</h3>
+<p>La verdadera pregunta aquí es: «¿Hasta dónde puede llegar una señal inalámbrica y mantener la fuerza suficiente para que el receptor distinga eficazmente la señal del ruido de fondo y descodifique la información?». En interiores, esto suele ser de hasta 150 pies (46 metros). En exteriores, puede superar los 300 pies (91 metros), pero estas distancias varían enormemente en función de factores como la frecuencia de la señal, la potencia del transmisor, el tipo de antena y las condiciones ambientales, como las obstrucciones físicas.</p>
+<h3 id="comportamiento-de-las-ondas">Comportamiento de las ondas</h3>
+<p>Las ondas electromagnéticas que se usan para codificar las señales inalámbricas se ven influidas por los medios que atraviesan y por los objetos que encuentran. En esta sección examinaré cinco fenómenos que deben tenerse en cuenta en el diseño de una LAN inalámbrica, como muestra la figura 4.</p>
+<figure id="__figura_4">
+<p><img alt="" src="../img/wireless4.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 4. </span> Entre los fenómenos que afectan al comportamiento de las ondas electromagnéticas se encuentran la absorción por un medio, la reflexión en las superficies, la refracción (desviación) cuando las ondas atraviesan un medio, la difracción alrededor de los obstáculos y la dispersión por irregularidades.</p>
+</figcaption>
+</figure>
+<p>La absorción se produce cuando una onda atraviesa un medio y se convierte en calor, lo que debilita la señal. Por ejemplo, una señal inalámbrica que atraviesa una pared puede sufrir una atenuación considerable, especialmente si la pared está hecha de un material denso. Esto puede impedir que los dispositivos al otro lado de la pared reciban una señal coherente.</p>
+<p>La atenuación es el debilitamiento de una señal.</p>
+<p>La reflexión se produce cuando una onda rebota en una superficie en lugar de atravesarla; es el mismo fenómeno que la luz reflejándose en un espejo. Las superficies metálicas son culpables habituales, ya que reflejan las ondas de radio en gran medida. La reflexión es la razón por la que la recepción inalámbrica suele ser mala en los ascensores; la señal rebota en el metal y muy poca penetra en el ascensor.</p>
+<p>La refracción se produce cuando una onda pasa de un medio a otro con una densidad diferente, lo que altera la velocidad de la onda y hace que se desvíe. Un ejemplo cotidiano habitual de refracción es el desplazamiento aparente de la posición de un objeto sumergido en agua cuando se observa desde arriba; esto se debe a que las ondas de luz se desvían al pasar del agua al aire.</p>
+<p>La difracción es la desviación y propagación de las ondas alrededor de los bordes de un obstáculo, como una pared. Esto permite la comunicación inalámbrica incluso cuando no hay una línea de visión despejada entre el transmisor y el receptor. En entornos urbanos, la difracción a menudo permite que las señales lleguen al nivel de la calle y a zonas interiores que no están a la vista directa de la torre de telefonía móvil o del punto de acceso inalámbrico.</p>
+<p>El último fenómeno es la dispersión, que se produce cuando una onda encuentra una superficie o un medio con irregularidades que hacen que la onda se propague de forma errática. Las causas habituales de dispersión son el polvo, el smog, el vapor de agua y las superficies con textura. La dispersión puede causar atenuación de la señal, ya que dispersa la energía de la señal en diversas direcciones.</p>
+<p>Al diseñar una LAN inalámbrica, es esencial tener en cuenta los distintos comportamientos de las ondas que afectan a las señales inalámbricas. La absorción por las paredes, la reflexión en las superficies, la refracción a través de distintos medios, la difracción alrededor de los obstáculos y la dispersión debida a las irregularidades influyen todos ellos en la cobertura y la fiabilidad de una red inalámbrica.</p>
+<div class="admonition tip">
+<p class="admonition-title">Consejo</p>
+<p>No se espera que seáis capaces de diseñar una LAN inalámbrica que tenga en cuenta todos estos factores. Sin embargo, deberíais tener un conocimiento básico de cada uno de ellos.</p>
+</div>
+<h2 id="radiofrecuencia">Radiofrecuencia</h2>
+<p>Para enviar una señal inalámbrica, un dispositivo aplica una corriente eléctrica alterna a una antena, que a su vez produce campos electromagnéticos fluctuantes que se irradian como ondas; éstas se denominan ondas electromagnéticas. Dos medidas clave de una onda electromagnética son su amplitud y su frecuencia.</p>
+<h3 id="amplitud-y-frecuencia">Amplitud y frecuencia</h3>
+<p>La amplitud y la frecuencia son dos características fundamentales de las ondas electromagnéticas. La amplitud mide la fuerza máxima de los campos eléctrico y magnético de una onda y está asociada a la cantidad de energía que transporta la onda; en términos básicos, una mayor amplitud significa una señal más fuerte. Si la amplitud de una señal es demasiado baja, el receptor no podrá distinguir un mensaje coherente de la señal. La figura 5 muestra dos ondas con distinta amplitud: la onda representada por la línea continua tiene una amplitud mayor que la de la línea de puntos.</p>
+<figure id="__figura_5">
+<p><img alt="" src="../img/wireless5.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 5. </span> Las ondas de mayor amplitud transportan señales más fuertes, lo que se indica con una mayor intensidad de los campos eléctrico y magnético.</p>
+</figcaption>
+</figure>
+<p>La figura 5 sólo muestra el campo eléctrico de cada onda, pero cada una tiene un campo magnético equivalente (de ahí el nombre de onda electromagnética) que oscila perpendicularmente al campo eléctrico.</p>
+<p>La frecuencia mide la rapidez con la que oscila la intensidad de los campos eléctrico y magnético de la onda y se mide en hercios (Hz), el número de oscilaciones por segundo. Al igual que los bits y los bytes, los hercios se suelen medir en miles, millones, miles de millones y billones (o incluso más):</p>
+<figure id="__tabla_1">
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th>Nombre</th>
+<th>Ciclos por segundo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kHz</td>
+<td>kilohercio</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>MHz</td>
+<td>megahercio</td>
+<td>1.000.000</td>
+</tr>
+<tr>
+<td>GHz</td>
+<td>gigahercio</td>
+<td>1.000.000.000</td>
+</tr>
+<tr>
+<td>THz</td>
+<td>terahercio</td>
+<td>1.000.000.000.000</td>
+</tr>
+</tbody>
+</table>
+<figcaption>
+<p><span class="caption-prefix">Tabla 1. </span> Unidades de medida de la frecuencia</p>
+</figcaption>
+</figure>
+<p>La figura 6 muestra dos ondas con distinta frecuencia: la onda representada por la línea de puntos tiene una frecuencia mayor que la de la línea continua. Fijaos en que, a pesar de tener frecuencias diferentes, las ondas tienen amplitudes idénticas.</p>
+<figure id="__figura_6">
+<p><img alt="" src="../img/wireless6.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 6. </span> Las ondas de mayor frecuencia oscilan a un ritmo mayor. La frecuencia se mide en hercios (Hz), que es el número de oscilaciones por segundo.</p>
+</figcaption>
+</figure>
+<p>Un concepto relacionado es el periodo, que es el tiempo que tarda una oscilación completa. La figura 7 muestra una onda con una frecuencia de 4 Hz y, por lo tanto, un periodo de 0,25 segundos: cada oscilación tarda 0,25 segundos.</p>
+<figure id="__figura_7">
+<p><img alt="" src="../img/wireless7.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 7. </span> Una onda con una frecuencia de 4 Hz. Esto significa que completa cuatro oscilaciones completas cada segundo, lo que da lugar a un periodo de 0,25 segundos por oscilación.</p>
+</figcaption>
+</figure>
+<p>En el contexto de las ondas de radio, la frecuencia determina la posición de una onda dentro del espectro electromagnético y tiene un gran efecto en el comportamiento de la señal a medida que se propaga por el aire y por otros medios. En las LAN inalámbricas, las frecuencias más altas suelen permitir velocidades de transferencia de datos mayores y están menos saturadas de otros dispositivos inalámbricos. Sin embargo, también son más susceptibles a la absorción por los obstáculos. Por otro lado, las frecuencias más bajas atraviesan mejor los obstáculos y, por lo tanto, pueden cubrir distancias mayores. Sin embargo, las frecuencias más bajas suelen permitir velocidades de transferencia menores y están más saturadas de otros dispositivos inalámbricos. En la siguiente sección examinaré los conceptos de espectro electromagnético, la posición de la radiofrecuencia en el espectro y las distintas bandas y canales que usan las LAN inalámbricas 802.11.</p>
+<h3 id="bandas-y-canales-de-rf">Bandas y canales de RF</h3>
+<p>El espectro electromagnético es todo el rango de radiación electromagnética, como la radio AM y FM, la luz ultravioleta, los rayos X y los rayos gamma. La figura 8 muestra el espectro electromagnético y la posición de la radiofrecuencia dentro de él.</p>
+<figure id="__figura_8">
+<p><img alt="" src="../img/wireless8.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 8. </span> El espectro electromagnético y ejemplos de distintos tipos de ondas. La radiofrecuencia va aproximadamente de 20 kHz a 300 GHz.</p>
+</figcaption>
+</figure>
+<p>La figura 8 está diseñada para mostrar una progresión general de frecuencias más bajas a más altas a lo largo del espectro electromagnético. La posición de cada ejemplo no representa su valor de frecuencia exacto.</p>
+<p>La radiofrecuencia (RF) es un segmento del espectro electromagnético definido generalmente como el rango que va aproximadamente de 20 kHz a 300 GHz. La RF se usa para diversos fines, desde la radio AM y FM hasta las microondas y el radar. Sin embargo, lo más relevante para este capítulo son las LAN inalámbricas 802.11. Dentro del rango de RF se usan tres bandas para las LAN inalámbricas: la banda de 2,4 GHz, la banda de 5 GHz y la más reciente banda de 6 GHz, incorporada a las LAN inalámbricas en 2020.</p>
+<p>Una banda es un rango específico de frecuencias, como la banda de radio AM, la banda de radio FM y las bandas de LAN inalámbricas 802.11.</p>
+<h4 id="la-banda-de-24-ghz">La banda de 2,4 GHz</h4>
+<p>La banda de 2,4 GHz abarca de 2,4 a 2,495 GHz y se usa ampliamente para las comunicaciones inalámbricas debido a su frecuencia más baja, que permite una mejor penetración a través de los obstáculos en comparación con las bandas de 5 GHz y 6 GHz. Sin embargo, esta banda también se usa para otras tecnologías, como Bluetooth, los hornos microondas, los teléfonos inalámbricos y muchas otras. Esto significa que a veces puede estar saturada, lo que provoca congestión e interferencias.</p>
+<p>La banda de 2,4 GHz se divide en 14 canales individuales. Al igual que una banda, un canal es un rango específico de frecuencias: podéis pensar en un canal como una división más pequeña de una banda. Para que se produzca la comunicación inalámbrica, tanto el dispositivo transmisor como el receptor deben estar sintonizados en el mismo canal, lo que les permite «hablar» y «escuchar» en el mismo rango de frecuencias.</p>
+<p>Cada canal tiene una frecuencia central definida y un ancho estándar de 20 MHz, aunque los estándares más antiguos usan 22 MHz. Los dispositivos inalámbricos se comunican usando estos canales, por lo que una selección cuidadosa del canal es crítica para minimizar las interferencias. La figura 9 muestra los 14 canales de la banda de 2,4 GHz (no tenéis que memorizar los valores de las frecuencias centrales).</p>
+<figure id="__figura_9">
+<p><img alt="" src="../img/wireless9.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 9. </span> Canales de la banda de 2,4 GHz. Hay 14 canales en total. Debido a que muchos canales de la banda de 2,4 GHz se solapan, deberían usarse los canales 1, 6 y 11 para evitar interferencias.</p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Advertencia</p>
+<p>No todos los canales de la banda de 2,4 GHz se pueden usar en todos los países. Por ejemplo, en Estados Unidos y Canadá normalmente sólo se permiten los canales 1 a 11, mientras que la mayoría de los países permiten del 1 al 13. El canal 14 está permitido en Japón, pero sólo cuando se usa un estándar 802.11 más antiguo.</p>
+</div>
+<p>Como muestra la figura 9, hay un solapamiento considerable entre los canales de 2,4 GHz. En una LAN inalámbrica que necesita varios AP para tener una cobertura completa, es importante usar canales que no se solapen para evitar interferencias. Si puntos de acceso adyacentes usan el mismo canal, los dispositivos no sólo tienen que competir por el tiempo al aire con otros dispositivos que usan el mismo punto de acceso, sino también con los dispositivos que usan los puntos de acceso vecinos. Se recomiendan los canales 1, 6 y 11, como se destaca en la figura 9. Sin embargo, en los países que permiten hasta el canal 13, también es posible una disposición que use los canales 1, 5, 9 y 13. La figura 10 muestra ambas disposiciones.</p>
+<figure id="__figura_10">
+<p><img alt="" src="../img/wireless10.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 10. </span> Opciones de distribución de canales no solapados en la banda de 2,4 GHz. Cada hexágono representa el área de cobertura de un punto de acceso inalámbrico.</p>
+</figcaption>
+</figure>
+<div class="admonition tip">
+<p class="admonition-title">Consejo de examen</p>
+<p>Las ideas clave que debéis retener son que la banda de 2,4 GHz utiliza canales que se solapan y que deberíais usar una distribución 1-6-11 para evitar interferencias (la distribución 1-5-9-13 también es posible en la mayoría de los países fuera de Estados Unidos y Canadá).</p>
+</div>
+<h4 id="la-banda-de-5-ghz">La banda de 5 GHz</h4>
+<p>La banda de 5 GHz, que abarca aproximadamente de 5,150 a 5,895 GHz (según el país), es la segunda banda de frecuencias usada ampliamente para las LAN inalámbricas. En comparación con la banda de 2,4 GHz, la de 5 GHz está generalmente menos saturada y no es tan propensa a las interferencias de los dispositivos domésticos comunes.</p>
+<p>Sin embargo, las señales de la banda de 5 GHz no atraviesan las paredes y otras barreras tan bien como las de la banda de 2,4 GHz. Esto puede ser tanto una ventaja como un inconveniente. Por el lado bueno, significa que las señales de 5 GHz de habitaciones y edificios vecinos tienen menos probabilidades de causar interferencias. Por el lado malo, esto puede limitar el área de cobertura de las señales de 5 GHz.</p>
+<p>A diferencia de la banda de 2,4 GHz, los canales de la banda de 5 GHz no se solapan cuando se usa el ancho estándar de 20 MHz, lo que simplifica el proceso de selección de canales al configurar varios puntos de acceso inalámbricos. Estos canales se pueden combinar para formar canales más anchos de 40, 80 o 160 MHz, que permiten velocidades de transferencia de datos mayores (aunque el resultado es que hay menos canales disponibles). La figura 11 muestra los distintos canales de 5 GHz y demuestra cómo se pueden combinar para crear canales más anchos. El número escrito en cada canal es el número de canal que lo identifica. Los incluyo sólo como referencia; no tenéis que memorizarlos.</p>
+<figure id="__figura_11">
+<p><img alt="" src="../img/wireless11.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 11. </span> Canales de la banda de 5 GHz. Los canales de veinte MHz se pueden combinar en canales más anchos de 40, 80 o 160 MHz para permitir mayores velocidades de transferencia de datos.</p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Advertencia</p>
+<p>Los canales disponibles en la banda de 5 GHz pueden variar mucho según el país, por lo que los canales mostrados en la figura 11 no son válidos en todos los lugares.</p>
+</div>
+<h4 id="la-banda-de-6-ghz">La banda de 6 GHz</h4>
+<p>La banda de 6 GHz es la incorporación más reciente a las bandas de frecuencias de las LAN inalámbricas 802.11 y abarca de 5,925 GHz a 7,125 GHz (nótese que sus extremos inferior y superior están ambos fuera del rango de 6 GHz). Esta banda proporciona aún más canales no solapados que la banda de 5 GHz. El ancho de canal estándar es de 20 MHz, pero los canales se pueden combinar para formar canales más anchos de 40, 80, 160 o incluso 320 MHz, lo que mejora las velocidades de transferencia de datos. La figura 12 muestra los distintos canales de la banda de 6 GHz.</p>
+<figure id="__figura_12">
+<p><img alt="" src="../img/wireless12.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 12. </span> Canales de la banda de 6 GHz. Los canales de 20 MHz se pueden combinar en canales más anchos de 40, 80, 160 o 320 MHz para permitir mayores velocidades de transferencia de datos. Nótese que hay cierto solapamiento entre los canales de 320 MHz.</p>
+</figcaption>
+</figure>
+<p>La banda de 6 GHz se adoptó en 2020 en el estándar 802.11ax, mejor conocido como Wi-Fi 6E, y también en el nuevo estándar 802.11be (Wi-Fi 7). Debido a su adopción relativamente reciente, la banda de 6 GHz no está tan extendida como las bandas de 2,4 y 5 GHz. Sin embargo, se espera que alivie la congestión que existe en las otras bandas y que proporcione velocidades de transferencia de datos aún mayores.</p>
+<h3 id="estandares-ieee-80211">Estándares IEEE 802.11</h3>
+<p>Así como existen diversos estándares Ethernet 802.3 diseñados para adaptarse a distintos entornos y objetivos de red, con otros nuevos en desarrollo continuo para satisfacer las demandas cambiantes (como mayores velocidades), lo mismo puede decirse de la familia de estándares 802.11. La tabla 2 enumera las principales generaciones de estándares de LAN inalámbricas 802.11, empezando por el estándar 802.11 original, que se publicó en 1997.</p>
+<figure id="__tabla_2">
+<table>
+<thead>
+<tr>
+<th>Estándar 802.11</th>
+<th>Generación Wi-Fi</th>
+<th>Velocidad máxima (Mbps)</th>
+<th>Banda de RF (GHz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>802.11</td>
+<td>-</td>
+<td>1–2</td>
+<td>2,4</td>
+</tr>
+<tr>
+<td>802.11b</td>
+<td>-</td>
+<td>1–11</td>
+<td>2,4</td>
+</tr>
+<tr>
+<td>802.11a</td>
+<td>-</td>
+<td>6–54</td>
+<td>5</td>
+</tr>
+<tr>
+<td>802.11g</td>
+<td>-</td>
+<td>6–54</td>
+<td>2,4</td>
+</tr>
+<tr>
+<td>802.11n</td>
+<td>Wi-Fi 4</td>
+<td>72–600</td>
+<td>2,4/5</td>
+</tr>
+<tr>
+<td>802.11ac</td>
+<td>Wi-Fi 5</td>
+<td>433–6933</td>
+<td>5</td>
+</tr>
+<tr>
+<td>802.11ax</td>
+<td>Wi-Fi 6</td>
+<td>574–9608</td>
+<td>2,4/5</td>
+</tr>
+<tr>
+<td>802.11ax</td>
+<td>Wi-Fi 6E</td>
+<td>574–9608</td>
+<td>6</td>
+</tr>
+<tr>
+<td>802.11be</td>
+<td>Wi-Fi 7</td>
+<td>1376–46120</td>
+<td>2,4/5/6</td>
+</tr>
+</tbody>
+</table>
+<figcaption>
+<p><span class="caption-prefix">Tabla 2. </span> Estándares de LAN inalámbricas IEEE 802.11</p>
+</figcaption>
+</figure>
+<p>A partir del estándar 802.11n, cada nueva generación se ha comercializado como Wi-Fi X, siendo 802.11n el Wi-Fi 4. Aunque no son nombres oficiales, a 802.11, 802.11b, 802.11a y 802.11g a veces se les llama retroactivamente Wi-Fi 0, 1, 2 y 3, respectivamente.</p>
+<p>Las velocidades de transferencia máximas que aparecen en la tabla 2 son máximos teóricos en condiciones ideales y no reflejan necesariamente el rendimiento que se puede conseguir realmente. Debido a la complejidad de las comunicaciones inalámbricas y a los diversos factores externos que pueden tener efecto, en las aplicaciones reales las velocidades de transferencia efectivas serán menores.</p>
+<h4 id="escenario-de-examen">Escenario de examen</h4>
+<p>He aquí un ejemplo de cómo el examen podría poner a prueba vuestros conocimientos sobre los estándares 802.11. </p>
+<p><strong>P:</strong> ¿En cuál de los siguientes estándares 802.11 es necesaria una selección cuidadosa de los canales para evitar interferencias entre AP vecinos? (seleccionad dos)</p>
+<ul>
+<li>A. 802.11a</li>
+<li>B. 802.11b</li>
+<li>C. 802.11g</li>
+<li>D. 802.11ac</li>
+</ul>
+<p>Para responder correctamente a esta pregunta, necesitáis saber dos cosas: qué banda de frecuencias requiere una selección cuidadosa de los canales para evitar interferencias y qué estándares 802.11 usan esa banda. La banda de 2,4 GHz consta de canales con un solapamiento considerable, por lo que deberían usarse los patrones de canales 1-6-11 o 1-5-9-13 para evitar interferencias entre AP vecinos. De las cuatro opciones de la pregunta, los dos estándares que usan la banda de 2,4 GHz son 802.11b y 802.11g, así que las respuestas correctas son B y C.</p>
+<h2 id="conjuntos-de-servicios">Conjuntos de servicios</h2>
+<p>Ahora que ya he tratado los conceptos básicos de las ondas electromagnéticas, las bandas de frecuencia de RF y los estándares 802.11, voy a considerar cómo los dispositivos inalámbricos pueden usar estas herramientas para comunicarse. En los estándares 802.11, un conjunto de servicios es un grupo de dispositivos que funcionan en la misma LAN inalámbrica y comparten el mismo identificador de conjunto de servicios (SSID), una etiqueta legible por humanos que identifica el conjunto de servicios. Hay cuatro tipos principales de conjuntos de servicios:</p>
+<figure id="__tabla_3">
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Sigla</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conjunto de servicios básico independiente</td>
+<td>IBSS</td>
+<td>Una red entre iguales (<em>peer-to-peer</em>) en la que los dispositivos se comunican directamente (sin punto de acceso)</td>
+</tr>
+<tr>
+<td>Conjunto de servicios básico</td>
+<td>BSS</td>
+<td>Los dispositivos se conectan a través de un único punto de acceso, formando el bloque de construcción básico de una LAN inalámbrica</td>
+</tr>
+<tr>
+<td>Conjunto de servicios extendido</td>
+<td>ESS</td>
+<td>Varios BSS enlazados, que proporcionan conectividad sin interrupciones en un área más amplia</td>
+</tr>
+<tr>
+<td>Conjunto de servicios básico en malla</td>
+<td>MBSS</td>
+<td>Una red de AP interconectados que proporciona una cobertura flexible</td>
+</tr>
+</tbody>
+</table>
+<figcaption>
+<p><span class="caption-prefix">Tabla 3. </span> Tipos de conjuntos de servicios</p>
+</figcaption>
+</figure>
+<p>Cuando usáis 802.11 (Wi-Fi) para conectaros a una red inalámbrica desde vuestro teléfono inteligente o portátil, el nombre de red que seleccionáis es el SSID de esa red.</p>
+<h3 id="conjunto-de-servicios-basico-independiente">Conjunto de servicios básico independiente</h3>
+<p>Un conjunto de servicios básico independiente (IBSS), también llamado red inalámbrica ad hoc, está formado por dispositivos inalámbricos (portátiles, teléfonos inteligentes, etc.) que se comunican directamente entre sí. La figura 13 muestra un IBSS sencillo con el SSID «Jeremy's IBSS», formado por un teléfono inteligente y dos portátiles.</p>
+<figure id="__figura_13">
+<p><img alt="" src="../img/wireless13.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 13. </span> Un IBSS de tres dispositivos. Los dispositivos pueden comunicarse directamente entre sí y compartir recursos.</p>
+</figcaption>
+</figure>
+<p>Un IBSS es útil para configuraciones de comunicación rápidas y temporales. Por ejemplo, un IBSS se puede usar para compartir archivos o para jugar (aunque las LAN party son en gran parte cosa del pasado). Sin embargo, un IBSS no escala más allá de unos pocos dispositivos. En la mayoría de las LAN inalámbricas querréis usar cierta infraestructura de red: los puntos de acceso inalámbricos.</p>
+<h3 id="conjunto-de-servicios-basico">Conjunto de servicios básico</h3>
+<p>Un conjunto de servicios básico (BSS) constituye el bloque de construcción fundamental de una LAN inalámbrica 802.11. En un BSS, los clientes inalámbricos se conectan a un punto de acceso inalámbrico (abreviado como WAP o AP), que coordina la comunicación entre los dispositivos y actúa como puerta de enlace a otros recursos de red, como una LAN cableada o internet.</p>
+<p>Un cliente es cualquier dispositivo que se conecta a una LAN inalámbrica a través de un AP. Los estándares 802.11 usan el término estación para referirse a cualquier dispositivo con capacidad inalámbrica (incluidos los clientes y los AP), pero es un término más técnico que no es habitual en el uso cotidiano. Los productos de Cisco los llaman clientes.</p>
+<p>La figura 14 muestra un BSS formado por un AP y tres clientes, que se comunican todos usando el canal 1 de la banda de 2,4 GHz. Los clientes conectados a AP1 no pueden enviar tramas directamente entre sí (incluso si están dentro del alcance de las señales unos de otros); deben enviar sus tramas a AP1, que reenviará las tramas a su destino.</p>
+<p>El área alrededor de un AP en la que los clientes pueden comunicarse con éxito con él, es decir, el área de cobertura del AP, se denomina área de servicio básico (BSA) o celda.</p>
+<p>El SSID del BSS, «Jeremy's Wi-Fi», es un nombre legible por humanos que sirve como identificador de la red para los usuarios. Los SSID no tienen por qué ser únicos. En su lugar, un identificador de conjunto de servicios básico (BSSID) sirve para identificar de forma única el BSS. Aunque varios BSS pueden usar el mismo SSID para crear un conjunto de servicios extendido (ESS) y ampliar así la cobertura, cada BSS tendrá un BSSID único; trataré los ESS en la siguiente sección.</p>
+<figure id="__figura_14">
+<p><img alt="" src="../img/wireless14.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 14. </span> Un BSS formado por un AP y tres clientes. Los clientes no pueden enviar tramas directamente entre sí; deben comunicarse a través del AP.</p>
+</figcaption>
+</figure>
+<p>El BSSID es la dirección MAC de la radio del AP. Las direcciones MAC son asignadas de forma única al dispositivo por el fabricante; no habrá dos dispositivos con la misma MAC.</p>
+<h4 id="varios-bss">Varios BSS</h4>
+<p>Un único AP es capaz de proporcionar más de un BSS. Por ejemplo, una empresa puede crear un BSS para el personal y un BSS para los invitados, aplicando a cada uno políticas de seguridad diferentes. Sin embargo, todos los BSS del AP deben usar el mismo canal: el canal en el que está sintonizada su radio. Por este motivo, crear varios BSS no ayuda a aliviar una LAN inalámbrica congestionada; todos los clientes del AP, independientemente del BSS, comparten el mismo canal.</p>
+<p>La figura 15 muestra un AP que proporciona dos BSS. Nótese que, a pesar de que ambos BSS comparten la misma radio, cada uno tiene un BSSID único; esto se consigue normalmente incrementando en 1 la dirección MAC de la radio por cada nuevo BSS.</p>
+<figure id="__figura_15">
+<p><img alt="" src="../img/wireless15.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 15. </span> Un AP que proporciona dos BSS para los clientes. Ambos usan el mismo canal. Cada BSS requiere un BSSID único. Los hosts sólo pueden comunicarse dentro de su BSS.</p>
+</figcaption>
+</figure>
+<p>Muchos AP modernos tienen varias radios, lo que les permite proporcionar BSS en canales diferentes (normalmente, uno en cada una de las bandas de 2,4 y 5 GHz).</p>
+<h4 id="sistema-de-distribucion">Sistema de distribución</h4>
+<p>La mayoría de las LAN inalámbricas no son redes independientes. Más bien, las LAN inalámbricas son una forma de que los clientes inalámbricos se conecten a la infraestructura de red cableada, lo que les permite comunicarse con hosts de otros BSS, con hosts de la LAN cableada, con sitios remotos a través de la WAN, a través de internet, etc. El estándar 802.11 denomina sistema de distribución (DS) a la infraestructura de red cableada. Aunque los diagramas anteriores omitían el DS, es raro encontrar una LAN inalámbrica sin DS. Sin un DS, los clientes inalámbricos de un AP sólo pueden comunicarse entre ellos; no tienen ninguna puerta de enlace a otras redes.</p>
+<p>Además de su radio inalámbrica, cada AP tiene un puerto Ethernet mediante el cual puede conectarse al DS (normalmente a través de un switch). El AP actúa como un puente que conecta los dos medios: traduce las tramas 802.11 de los clientes inalámbricos a tramas Ethernet para enviarlas por la LAN cableada, y viceversa. La figura 16 muestra un AP conectado a un DS (representado por un único switch). El AP asigna cada SSID inalámbrico a una VLAN de la red Ethernet cableada.</p>
+<figure id="__figura_16">
+<p><img alt="" src="../img/wireless16.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 16. </span> El DS conecta cada BSS al resto de la red, lo que permite a los clientes inalámbricos comunicarse con hosts fuera de sus BSS.</p>
+</figcaption>
+</figure>
+<h3 id="conjunto-de-servicios-extendido">Conjunto de servicios extendido</h3>
+<p>En una red SOHO, normalmente basta con un único AP (típicamente, un componente de un router inalámbrico). Sin embargo, en la mayoría de las sedes empresariales (es decir, una oficina), el alcance de un único AP no es suficiente para proporcionar cobertura de señal a toda la sede. Para ampliar una LAN inalámbrica más allá del alcance de un único AP se usa un conjunto de servicios extendido (ESS).</p>
+<p>Un ESS enlaza varios BSS a través de un DS. Cada BSS de un ESS se identifica por su propio BSSID (la dirección MAC del AP), pero todos funcionan usando el mismo SSID. La figura 17 muestra un ESS formado por tres BSS.</p>
+<figure id="__figura_17">
+<p><img alt="" src="../img/wireless17.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 17. </span> Un ESS formado por tres BSS. Cada BSS comparte el mismo SSID, pero tiene un BSSID único. Un cliente puede desplazarse entre los BSS de forma transparente (<em>roaming</em>).</p>
+</figcaption>
+</figure>
+<p>Fijaos en que cada BSS usa un canal no solapado distinto para evitar interferencias; concretamente, el patrón 1-6-11 que traté anteriormente.</p>
+<p>Para el usuario, el ESS aparece como una única red inalámbrica. Usando el ejemplo de la figura 17, una vez que un usuario se conecta a «Jeremy's Wi-Fi», puede moverse libremente por todo el espacio de la oficina sin necesidad de reconectarse manualmente a la red. A medida que el usuario se aleja del AP actual y su señal se debilita, el dispositivo cliente decidirá automáticamente cambiar a un nuevo AP con una señal más fuerte, uniéndose a su BSS en lugar del anterior. Este proceso de paso de un BSS a otro dentro de un ESS se denomina <em>roaming</em> (itinerancia).</p>
+<p>Para ofrecer una experiencia de <em>roaming</em> transparente y sin pérdida temporal de conectividad, la celda de cada AP debería solaparse con las vecinas en torno a un 10 % a un 15 % (algunos recomiendan un 20 %).</p>
+<h3 id="conjunto-de-servicios-basico-en-malla">Conjunto de servicios básico en malla</h3>
+<p>En la mayoría de los casos, cada AP tiene su propia conexión cableada al DS. Pero en entornos en los que no es práctico o resulta demasiado costoso tender un cable Ethernet hasta cada AP, un conjunto de servicios básico en malla (MBSS) proporciona una solución flexible. Un MBSS conecta varios AP de forma inalámbrica, formando una malla de AP que puede retransmitir datos entre los clientes inalámbricos y el DS sin que cada AP necesite una conexión cableada al DS. La figura 18 ilustra un MBSS.</p>
+<figure id="__figura_18">
+<p><img alt="" src="../img/wireless18.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 18. </span> Un MBSS es una malla de conexiones inalámbricas entre dos tipos de AP, los RAP y los MAP, que les permite retransmitir datos hacia y desde los clientes inalámbricos.</p>
+</figcaption>
+</figure>
+<p>En un MBSS, un AP conectado al DS es un punto de acceso raíz (RAP), y un AP no conectado al DS es un punto de acceso de malla (MAP).</p>
+<p>Idealmente, cada AP de un MBSS debería tener dos radios sintonizadas en dos canales diferentes: una dedicada a proporcionar un BSS para dar servicio a los clientes inalámbricos y otra dedicada a retransmitir tramas entre los clientes inalámbricos y el DS a través de la malla. Un AP de una sola radio puede participar en un MBSS, pero con un rendimiento muy reducido; su única radio tiene que realizar ambas tareas.</p>
+<h2 id="modos-operativos-adicionales-del-ap">Modos operativos adicionales del AP</h2>
+<p>Los AP pueden funcionar en diversos roles especializados además de simplemente proporcionar un BSS a los clientes inalámbricos. Un AP que participa en un MBSS es un ejemplo; además de proporcionar un BSS a los clientes inalámbricos, el AP forma una malla con otros AP para retransmitir tramas entre ellos. En esta sección veré tres modos operativos especializados más del AP: repetidor, puente de grupo de trabajo y puente de exterior.</p>
+<h3 id="repetidor">Repetidor</h3>
+<p>Un repetidor es un AP que se usa para ampliar el alcance de una red inalámbrica. Un AP configurado como repetidor toma la señal de un AP principal y la retransmite a zonas fuera del alcance de la celda del AP principal. Este modo es especialmente útil en casas u oficinas grandes, donde la cobertura de un único AP podría no ser suficiente. La figura 19 muestra un AP en modo repetidor (AP2) que amplía la celda de AP1.</p>
+<p>Los AP repetidores pueden recordaros a un MBSS. Aunque tanto los AP repetidores como los AP de un MBSS amplían la cobertura inalámbrica, dan servicio a topologías de red diferentes y funcionan de forma distinta. Un AP repetidor suele ser un dispositivo independiente que amplía el alcance de un único AP sin necesidad de configuración o infraestructura adicionales. En cambio, un AP de malla forma parte de una red en malla más grande, en la que cada AP enruta el tráfico de forma inteligente por la mejor ruta dentro de una malla de AP interconectados.</p>
+<figure id="__figura_19">
+<p><img alt="" src="../img/wireless19.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 19. </span> AP2, en modo repetidor, amplía la celda de AP1 repitiendo (retransmitiendo) las señales inalámbricas que recibe.</p>
+</figcaption>
+</figure>
+<div class="admonition warning">
+<p class="admonition-title">Advertencia</p>
+<p>Un AP repetidor puede reducir significativamente el rendimiento de una LAN inalámbrica. Al retransmitir la señal del AP principal, el repetidor ocupa tiempo al aire adicional por cada paquete, lo que reduce el caudal global de datos de la red, es decir, la velocidad a la que se pueden transferir los datos por la red.</p>
+</div>
+<h3 id="puente-de-grupo-de-trabajo">Puente de grupo de trabajo</h3>
+<p>No todos los dispositivos tienen capacidades inalámbricas. Si uno de estos dispositivos necesita conectarse a la red, pero no es viable tender un cable hasta el switch más cercano, se puede usar un AP que funcione como puente de grupo de trabajo (WGB) para conectar el dispositivo cableado a una LAN inalámbrica. El dispositivo cableado se conecta al WGB mediante un cable Ethernet, y el WGB funciona como un cliente del AP principal en nombre del dispositivo cableado, permitiéndole participar eficazmente en la LAN inalámbrica a pesar de no tener capacidades inalámbricas. La figura 20 muestra cómo funciona.</p>
+<figure id="__figura_20">
+<p><img alt="" src="../img/wireless20.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 20. </span> AP2, en modo WGB, funciona como un cliente de AP1 para proporcionar acceso a la red a PC1, que no tiene capacidades inalámbricas.</p>
+</figcaption>
+</figure>
+<p>Un WGB puede dar soporte a varios dispositivos cableados, no sólo a uno. Sin embargo, si el AP principal (AP1 en la figura 20) no es un AP de Cisco, el WGB tendrá que funcionar en modo Universal WGB (uWGB), que sólo admite un único dispositivo cableado.</p>
+<h3 id="puente-de-exterior">Puente de exterior</h3>
+<p>Tender cableado entre edificios a lo largo de un campus o de una ciudad puede resultar bastante caro. Una alternativa es conectar sitios remotos de forma inalámbrica con AP que funcionen como puentes de exterior. Los puentes de exterior conectan LAN separadas a grandes distancias y son ideales para entornos de campus o metropolitanos, ya que conectan edificios sin necesidad de cableado físico. La figura 21 muestra una configuración de puente de exterior punto a punto que conecta dos sitios. Sin embargo, también es posible una configuración punto a multipunto, en la que varios sitios se conectan a un sitio central.</p>
+<figure id="__figura_21">
+<p><img alt="" src="../img/wireless21.png" /></p>
+<figcaption>
+<p><span class="caption-prefix">Figura 21. </span> Los AP que funcionan como puentes de exterior pueden conectar LAN de forma inalámbrica a grandes distancias.</p>
+</figcaption>
+</figure>
+<p>Los puentes de exterior usan antenas direccionales para concentrar la señal inalámbrica, lo que permite mantener la intensidad de la señal a distancias mayores de lo que normalmente sería posible.</p>
+<p>Los puentes de exterior se pueden establecer a lo largo de muchos kilómetros. Sin embargo, la distancia máxima varía enormemente en función del hardware y de diversas condiciones externas; por ejemplo, es esencial que haya una línea de visión despejada entre los dos AP.</p>
+<h2 id="resumen">Resumen</h2>
+<ul>
+<li>Las LAN inalámbricas (a veces abreviadas como WLAN) están definidas por la familia de estándares IEEE 802.11. Ésta define estándares en las Capas 1 y 2 del modelo TCP/IP.</li>
+<li>Los cables de cobre y de fibra óptica son medios delimitados; las señales quedan confinadas en los cables, lo que proporciona una vía controlada para la transmisión de datos.</li>
+<li>El aire que se usa para transmitir señales inalámbricas es un medio no delimitado; las señales se propagan libremente en el espacio abierto, irradiando en todas direcciones desde la fuente.</li>
+<li>Todos los dispositivos dentro del alcance de un dispositivo inalámbrico pueden recibir sus señales, lo que convierte la seguridad en una preocupación importante.</li>
+<li>Los dispositivos inalámbricos deben competir por el tiempo al aire. Si dos dispositivos transmiten al mismo tiempo, se produce una colisión. Los dispositivos inalámbricos usan el Acceso múltiple con detección de portadora y evitación de colisiones (CSMA/CA) para evitar colisiones.</li>
+<li>Las señales inalámbricas son vulnerables a las interferencias, por ejemplo, de LAN inalámbricas vecinas, hornos microondas, teléfonos inalámbricos y dispositivos Bluetooth.</li>
+<li>La complejidad de las normativas nacionales e internacionales hace que no siempre se puedan usar los mismos dispositivos en distintos países.</li>
+<li>El área de cobertura es una consideración esencial en las LAN inalámbricas. A medida que las señales inalámbricas se propagan por el espacio, pierden fuerza; esto se denomina pérdida de trayectoria en el espacio libre (FSPL). Los dispositivos no podrán recibir la señal si es demasiado débil.</li>
+<li>Las ondas electromagnéticas se ven influidas por los medios que atraviesan y por los objetos que encuentran.</li>
+<li>La absorción se produce cuando una onda atraviesa un medio y se convierte en calor, lo que provoca la atenuación (debilitamiento) de la señal.</li>
+<li>La reflexión se produce cuando una onda rebota en una superficie.</li>
+<li>La refracción se produce cuando una onda pasa de un medio a otro con una densidad diferente, lo que altera la velocidad de la onda y hace que se desvíe.</li>
+<li>La difracción es la desviación y propagación de las ondas alrededor de los bordes de un obstáculo.</li>
+<li>La dispersión se produce cuando una onda encuentra una superficie o un medio con irregularidades que hacen que la onda se propague de forma errática.</li>
+<li>Para enviar una señal inalámbrica, un dispositivo aplica una corriente eléctrica alterna a una antena, que a su vez produce campos electromagnéticos fluctuantes que se irradian como ondas; éstas se denominan ondas electromagnéticas.</li>
+<li>La amplitud es la fuerza máxima de los campos eléctrico y magnético de una onda y está asociada a la cantidad de energía que transporta la onda; una mayor amplitud significa una señal más fuerte.</li>
+<li>La frecuencia mide cuántas veces oscila la intensidad de los campos eléctrico y magnético de la onda y se mide en hercios (Hz), es decir, oscilaciones por segundo.</li>
+<li>1 kHz (kilohercios) = 1000 Hz, 1 MHz (megahercios) = 1.000.000 Hz, 1 GHz (gigahercios) = 1.000.000.000 Hz, 1 THz (terahercios) = 1.000.000.000.000 Hz.</li>
+<li>El periodo es el tiempo que tarda una oscilación completa. Si la frecuencia es de 4 Hz (cuatro oscilaciones por segundo), el periodo es de 0,25 segundos.</li>
+<li>En las LAN inalámbricas, las frecuencias más altas suelen permitir velocidades de transferencia de datos mayores y están menos saturadas de otros dispositivos inalámbricos, pero son más susceptibles a la absorción por los obstáculos (es decir, las paredes). Las frecuencias más bajas suelen permitir velocidades de transferencia de datos menores y están más saturadas, pero atraviesan mejor los obstáculos.</li>
+<li>El espectro electromagnético es todo el rango de radiación electromagnética.</li>
+<li>La radiofrecuencia (RF) es un segmento del espectro electromagnético definido como el rango que va aproximadamente de 20 kHz a 300 GHz. Las LAN inalámbricas usan tres bandas de RF: la banda de 2,4 GHz, la banda de 5 GHz y la banda de 6 GHz.</li>
+<li>La banda de 2,4 GHz abarca de 2,4 a 2,4835 GHz y se divide en 14 canales con un ancho estándar de 20 MHz. No todos los canales se pueden usar en todos los países.</li>
+<li>Hay un solapamiento considerable entre los canales de 2,4 GHz, por lo que los AP adyacentes deberían usar canales no solapados (1-6-11 o 1-5-9-13) para evitar interferencias.</li>
+<li>La banda de 5 GHz abarca aproximadamente de 5,150 a 5,895 GHz (según el país). Los canales de esta banda no se solapan cuando se usa el ancho estándar de 20 MHz, lo que simplifica el proceso de selección de canales.</li>
+<li>Los canales se pueden combinar para formar canales más anchos de 40, 80 o 160 MHz, que permiten velocidades de transferencia de datos mayores (aunque el resultado es que hay menos canales).</li>
+<li>La banda de 6 GHz es la incorporación más reciente a las bandas de frecuencias de 802.11 y abarca de 5,925 GHz a 7,125 GHz, y proporciona aún más canales no solapados.</li>
+<li>El ancho de canal estándar es de 20 MHz, pero los canales se pueden combinar para formar canales más anchos de 40, 80, 160 o 320 MHz.</li>
+<li>Constantemente se están desarrollando nuevos estándares 802.11 para satisfacer las demandas cambiantes.</li>
+<li>Las principales generaciones de estándares 802.11 y las bandas de RF que usan son 802.11 (2,4 GHz), 802.11b (2,4 GHz), 802.11a (5 GHz), 802.11g (2,4 GHz), 802.11n (Wi-Fi 4, 2,4/5 GHz), 802.11ac (Wi-Fi 5, 5 GHz), 802.11ax (Wi-Fi 6, 2,4/5 GHz y Wi-Fi 6E, 6 GHz) y 802.11be (Wi-Fi 7, 2,4/5/6 GHz).</li>
+<li>Un conjunto de servicios es un grupo de dispositivos que funcionan en la misma LAN inalámbrica y comparten el mismo identificador de conjunto de servicios (SSID), una etiqueta legible por humanos para el conjunto de servicios.</li>
+<li>Un conjunto de servicios básico independiente (IBSS), también llamado red inalámbrica ad hoc, está formado por clientes inalámbricos que se comunican directamente entre sí. Un IBSS es útil para configuraciones rápidas y temporales, pero no escala más allá de unos pocos clientes.</li>
+<li>Un cliente inalámbrico es cualquier dispositivo que se conecta a una LAN inalámbrica.</li>
+<li>En un conjunto de servicios básico (BSS), los clientes se conectan a un punto de acceso inalámbrico (WAP o AP), que coordina la comunicación entre los clientes inalámbricos y actúa como puerta de enlace a otros recursos de red, como una LAN cableada o internet.</li>
+<li>Los clientes de un BSS deben comunicarse a través del AP, no directamente entre sí.</li>
+<li>El área de cobertura de un AP se denomina área de servicio básico (BSA) o celda.</li>
+<li>El SSID de un BSS no tiene por qué ser único. En su lugar, un identificador de conjunto de servicios básico (BSSID) sirve para identificar de forma única el BSS. El BSSID suele ser la dirección MAC de la radio del AP.</li>
+<li>Un único AP puede proporcionar más de un BSS. Sin embargo, si el AP sólo tiene una radio, todos los BSS deben compartir el mismo canal.</li>
+<li>La mayoría de las LAN inalámbricas sirven como una forma de que los clientes inalámbricos se conecten a la infraestructura de red cableada (una LAN Ethernet). El estándar 802.11 denomina sistema de distribución (DS) a la infraestructura de red cableada.</li>
+<li>El AP asigna cada SSID inalámbrico a una VLAN de la LAN Ethernet cableada, actuando como un puente que conecta los dos medios.</li>
+<li>Un conjunto de servicios extendido (ESS) enlaza varios BSS a través de un DS, ampliando el área de cobertura. Cada BSS comparte un SSID, pero tiene un BSSID único.</li>
+<li>En un ESS, la celda de cada AP debería solaparse con las vecinas en torno a un 10 % a un 15 % para permitir que los clientes pasen de unos BSS a otros (<em>roaming</em>) sin perder la conectividad. Los BSS vecinos deberían usar canales no solapados.</li>
+<li>Un conjunto de servicios básico en malla (MBSS) conecta varios AP de forma inalámbrica, formando una malla de AP que puede retransmitir datos entre los clientes inalámbricos y el DS sin que cada AP necesite una conexión cableada al DS.</li>
+<li>En un MBSS, un AP conectado al DS es un punto de acceso raíz (RAP), y un AP no conectado al DS es un punto de acceso de malla (MAP).</li>
+<li>Un repetidor es un AP que se usa para ampliar el alcance de una red inalámbrica. Un AP configurado como repetidor toma la señal de un AP principal y la retransmite a zonas fuera del área de cobertura del AP principal.</li>
+<li>Un AP que funciona como puente de grupo de trabajo (WGB) permite que un dispositivo cableado sin capacidades inalámbricas se comunique a través de una LAN inalámbrica.</li>
+<li>El dispositivo cableado se conecta al WGB mediante un cable Ethernet, y el WGB funciona como un cliente de un AP principal en nombre del dispositivo cableado.</li>
+<li>Los AP que funcionan como puentes de exterior se pueden usar para conectar de forma inalámbrica LAN separadas geográficamente sin necesidad de cableado físico.</li>
+<li>Los puentes de exterior usan antenas direccionales para concentrar la señal inalámbrica, lo que permite mantener la intensidad de la señal a distancias mayores de lo que normalmente sería posible.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/mermaid.js"></script>
+      
+    
+  </body>
+</html>

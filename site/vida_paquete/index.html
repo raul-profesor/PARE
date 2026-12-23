@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.0.71">
+      <meta name="generator" content="zensical-0.1.2">
     
     
       
@@ -33,7 +33,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e442bf79.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.ebb7f775.min.css">
       
         
           
@@ -166,9 +166,10 @@
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegación">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -220,9 +221,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Buscar">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
   <button type="button" class="md-search__button">
@@ -1186,6 +1188,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos de las LAN inalámbricas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../routers_y_rutas_estaticas/" class="md-nav__link">
         
   
@@ -1581,7 +1610,7 @@
 <p>Esta sección es única entre las demás de este módulo en cuanto a que no trata información nueva; todo lo que aparece en él se ha cubierto en capítulos anteriores. En lugar de introducir conceptos nuevos, el objetivo de esta sección es tomar los conceptos más importantes de los capítulos anteriores y unirlos todos en un todo coherente.</p>
 <p>La figura 1 muestra la red que utilizaremos en esta sección; usamos la misma al tratar el enrutamiento en el capítulo 9. La figura 1 también resume los diferentes procesos involucrados en la entrega de un paquete de PC1 a PC3: ARP, conmutación, enrutamiento, etc. Repasaremos estos procesos a lo largo del capítulo.</p>
 <figure id="__figura_1">
-<p><img alt="" justify="justify" src="../img/vida_paquete_1.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/vida_paquete_1.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 1. </span> Un resumen de las acciones realizadas por cada dispositivo cuando PC1 envía un paquete a PC3. PC1 prepara un paquete dirigido a PC3, usa ARP para averiguar la dirección MAC de la puerta de enlace predeterminada (R1 G0/1) y envía el paquete en una trama a esa dirección MAC. Los switches averiguan las direcciones MAC de los dispositivos conectados y reenvían o inundan las tramas según corresponda. Los routers seleccionan la mejor ruta para reenviar el paquete, usan ARP para averiguar la dirección MAC del siguiente salto y reenvían el paquete en una trama dirigida a esa dirección MAC.</p>
 </figcaption>
@@ -1601,7 +1630,7 @@
 <p>ARP no se utiliza para averiguar la dirección MAC del destino del paquete (PC3), sino la dirección MAC de la puerta de enlace predeterminada (R1 G0/1). Como PC1 y PC3 están en LANs separadas, no necesitan conocer la dirección MAC del otro.</p>
 </div>
 <figure id="__figura_2">
-<p><img alt="" justify="justify" src="../img/vida_paquete_2.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/vida_paquete_2.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 2. </span> PC1 usa ARP para averiguar la dirección MAC de la G0/1 de R1. (1) PC1 envía una petición ARP a 192.168.1.1. SW1 averigua la dirección MAC de PC1 e inunda la trama debido a que la dirección MAC de destino es ffff.ffff.ffff. (2) Tras recibir la petición ARP, R1 añade una entrada en su tabla ARP que asocia la dirección IP 192.168.1.11 con la dirección MAC de PC1. R1 envía entonces una respuesta ARP a PC1. SW1 averigua la dirección MAC de la G0/1 de R1 y reenvía la trama a PC1. (3) Tras recibir la respuesta ARP, PC1 añade una entrada en su tabla ARP que asocia la dirección IP 192.168.1.1 con la dirección MAC de la G0/1 de R1.</p>
 </figcaption>
@@ -1636,7 +1665,7 @@
 </div>
 <p>///</p>
 <figure id="__figura_3">
-<p><img alt="" justify="justify" src="../img/vida_paquete_3.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/vida_paquete_3.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 3. </span> R1 recibe el mensaje de PC1, realiza una búsqueda en la tabla de enrutamiento y usa ARP para averiguar la dirección MAC del siguiente salto. (1) R1 recibe la trama/paquete y realiza una búsqueda en la tabla de enrutamiento. La ruta coincidente más específica es a 192.168.3.0/24, siguiente salto 192.168.12.2. (2) R1 usa ARP para averiguar la dirección MAC de 192.168.12.2 (G0/0 de R2). R1 y R2 añaden entradas a sus tablas ARP. R1 ya está listo para reenviar el paquete al siguiente salto.</p>
 </figcaption>
@@ -1661,7 +1690,7 @@
 </span></code></pre></div>
 <p>La única ruta que coincide con el destino 192.168.3.11 es la ruta estática a 192.168.3.0/24, a través del siguiente salto 192.168.23.2 (interfaz G0/0 de R3). Para averiguar la dirección MAC del siguiente salto, R2 envía una petición ARP y R3 envía una respuesta ARP. En el proceso, R2 y R3 crean entradas en sus tablas ARP, y R2 ya está listo para reenviar el paquete en una trama dirigida a la dirección MAC de la G0/0 de R3. La figura 4 esquematiza este proceso.</p>
 <figure id="__figura_4">
-<p><img alt="" justify="justify" src="../img/vida_paquete_4.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/vida_paquete_4.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 4. </span> R2 recibe la trama de R1, realiza una búsqueda en la tabla de enrutamiento y usa ARP para averiguar la dirección MAC del siguiente salto. (1) R2 recibe la trama/paquete y realiza una búsqueda en la tabla de enrutamiento. La ruta coincidente más específica es a 192.168.3.0/24, siguiente salto 192.168.23.2. (2) R2 usa ARP para averiguar la dirección MAC de 192.168.23.2 (G0/0 de R3). R2 y R3 añaden entradas a sus tablas ARP. R2 ya está listo para reenviar el paquete al siguiente salto.</p>
 </figcaption>
@@ -1682,7 +1711,7 @@
 <p>La única ruta coincidente es la ruta a 192.168.3.0/24, que es una ruta conectada. Como el destino del paquete está en una red directamente conectada, R3 encapsulará el paquete en una trama dirigida a la dirección MAC del host de destino, la dirección MAC de PC3. Para ello, debe usar ARP.</p>
 <p>SW2 inunda la petición ARP tanto a PC3 como a PC4; PC4 la ignora, pero PC3 envía una respuesta ARP de vuelta a R3. En ese proceso, SW2 averigua las direcciones MAC de la G0/1 de R3 y de PC3. R3 y PC3 también averiguan la dirección MAC del otro y añaden entradas a sus tablas ARP. La figura 5 muestra este proceso.</p>
 <figure id="__figura_5">
-<p><img alt="" justify="justify" src="../img/vida_paquete_5.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/vida_paquete_5.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 5. </span> R3 recibe la trama de R2, realiza una búsqueda en la tabla de enrutamiento y usa ARP para averiguar la dirección MAC del siguiente salto. (1) R3 recibe la trama/paquete y realiza una búsqueda en la tabla de enrutamiento. La ruta coincidente más específica es la ruta conectada a 192.168.3.0/24. (2) R3 usa ARP para averiguar la dirección MAC de 192.168.3.11 (PC3). SW2 averigua las direcciones MAC de la G0/1 de R3 y de PC3. R3 y PC3 añaden entradas a sus tablas ARP. R3 ya está listo para reenviar el paquete al destino.</p>
 </figcaption>
@@ -1691,7 +1720,7 @@
 <h2 id="2-la-vida-de-un-paquete-de-pc3-a-pc1">2. La vida de un paquete de PC3 a PC1</h2>
 <p>Los procesos involucrados en la entrega de la respuesta de PC3 a PC1 son similares, pero hay dos diferencias importantes: los switches ya han averiguado las direcciones MAC necesarias, y los PCs y routers ya tienen las entradas ARP necesarias. Esto simplifica un poco el proceso: como los dispositivos ya tienen la información necesaria en sus tablas, no es necesario que los switches averigüen direcciones MAC ni que los PCs y routers usen ARP. La figura 6 esboza cómo se entrega el paquete de PC3 a PC1, dirigido desde y hacia diferentes direcciones MAC en cada salto.</p>
 <figure id="__figura_6">
-<p><img alt="" justify="justify" src="../img/vida_paquete_6.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/vida_paquete_6.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 6. </span> PC3 envía una respuesta a PC1. PC3 envía el paquete en una trama dirigida a la puerta de enlace predeterminada (G0/1 de R3), y SW2 reenvía la trama a R3. R3 reenvía el paquete en una trama a la G0/1 de R2, y R2 reenvía el paquete en una trama a la G0/0 de R1. Por último, R1 reenvía el paquete en una trama al destino (PC1), y SW1 reenvía la trama a PC1.</p>
 </figcaption>
@@ -1776,10 +1805,10 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
       

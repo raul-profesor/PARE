@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.0.71">
+      <meta name="generator" content="zensical-0.1.2">
     
     
       
@@ -33,7 +33,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e442bf79.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.ebb7f775.min.css">
       
         
           
@@ -166,9 +166,10 @@
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegación">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -220,9 +221,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Buscar">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
   <button type="button" class="md-search__button">
@@ -1298,6 +1300,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos de las LAN inalámbricas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../routers_y_rutas_estaticas/" class="md-nav__link">
         
   
@@ -1826,7 +1855,7 @@
 <p>Entender el sistema numérico binario es muy importante para la comprensión física del funcionamiento de redes y ordenadores. Más adelante, vamos a ver cómo contar en binario y cómo convertir entre binario y otros sistemas numéricos como el decimal o el hexadecimal.</p>
 </div>
 <figure id="__figura_1">
-<p><img alt="" justify="justify" src="../img/UD2_1.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_1.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 1. </span> Un router envía 1 byte de datos a un conmutador. Los cambios de voltaje de la señal eléctrica indican valores de 0 o 1.</p>
 </figcaption>
@@ -1852,7 +1881,7 @@
 <p>Primero, vamos a ver los cables de cobre. Este es el tipo de cable de red más comúnmente llamado cable Ethernet, aunque el estándar Ethernet utiliza tanto cables de cobre como de fibra óptica.</p>
 <p>Antes de examinar un cable Ethernet de cobre en sí, vamos a mirar el conector del extremo del cable y el puerto al que se conecta en un dispositivo de red, ambos representados en la Figura 2.</p>
 <figure id="__figura_2">
-<p><img alt="" justify="justify" src="../img/UD2_2.jpg" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_2.jpg" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 2. </span> Dos puertos 8P8C en un conmutador Cisco (izquierda) y un conector 8P8C en un cable de red UTP de cobre (derecha).</p>
 </figcaption>
@@ -1983,7 +2012,7 @@
 </ul>
 <p>Esto se muestra en la Figura 3, en la que un PC y un conmutador están conectados por un cable UTP. Los pines 1 y 2 del PC se conectan a los pines 1 y 2 del conmutador. Del mismo modo, los pines 3 y 6 del PC se conectan a los pines 3 y 6 del conmutador.</p>
 <figure id="__figura_3">
-<p><img alt="" justify="justify" src="../img/UD2_3.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_3.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 3. </span> Un PC y un conmutador conectados mediante un cable straight-through.</p>
 </figcaption>
@@ -1991,7 +2020,7 @@
 <p>Cuando los dispositivos se conectan con un cable straight-through, un par de pines de un conector se conecta al mismo par de pines del otro conector. Esto funciona bien al conectar un PC a un conmutador. Como se muestra en la Figura 3, los PCs usan el par de pines 1–2 para transmitir datos (a menudo abreviado como Tx), y los conmutadores usan el par de pines 1–2 para recibir datos (a menudo abreviado como Rx). Del mismo modo, los conmutadores usan el par de pines 3–6 para transmitir datos, y los PCs usan el par de pines 3–6 para recibir datos.</p>
 <p>Sin embargo, ¿qué pasaría si conectáramos dos conmutadores? ¿O dos PCs? ¿O dos routers? En estos casos, usar un cable straight-through causaría problemas, como se muestra en la Figura 4.</p>
 <figure id="__figura_4">
-<p><img alt="" justify="justify" src="../img/UD2_4.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_4.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 4. </span> Dos routers conectados mediante un cable straight-through. Como ambos routers transmiten datos usando el mismo par de pines, la comunicación falla.</p>
 </figcaption>
@@ -2000,7 +2029,7 @@
 <h4 id="322-cables-crossover-cruzado">3.2.2. Cables crossover (cruzado)</h4>
 <p>Un cable crossover conecta pares de pines opuestos; los pines 1 y 2 de un extremo del cable se conectan a los pines 3 y 6 del otro extremo. Esto permite que los dispositivos que transmiten datos en el mismo par de pines puedan comunicarse entre sí. Como muestra la Figura 5, los dispositivos que transmiten usando el mismo par de pines pueden comunicarse entre sí cuando se conectan con un cable crossover.</p>
 <figure id="__figura_5">
-<p><img alt="" justify="justify" src="../img/UD2_5.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_5.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 5. </span> Dos routers conectados mediante un cable crossover. El par de pines Tx de un router se conecta al par de pines Rx del otro router.</p>
 </figcaption>
@@ -2051,7 +2080,7 @@
 <p>Debéis conocer los cables straight-through y crossover como posible pregunta de examen, pero en el mundo laboral real probablemente no tendréis que pensar si un cable es straight-through o crossover.</p>
 <p>La Figura 6 demuestra este concepto. Los dos routers están conectados mediante un cable straight-through. Normalmente, los routers transmiten datos en el par 1–2 y reciben en el par 3–6, pero gracias a Auto MDI-X, el router de la derecha invierte eso; transmite datos en el par 3–6 y recibe en el par 1–2.</p>
 <figure id="__figura_6">
-<p><img alt="" justify="justify" src="../img/UD2_6.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_6.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 6. </span> Dos routers conectados mediante un cable straight-through. El router de la derecha usa Auto MDI-X para ajustar qué pines usa para transmitir y recibir datos.</p>
 </figcaption>
@@ -2059,7 +2088,7 @@
 <h4 id="324-1000base-t-y-10gbase-t">3.2.4. 1000BASE-T y 10GBASE-T</h4>
 <p>1000BASE-T y 10GBASE-T aprovechan los ocho hilos de un cable, por lo que se usan un total de cuatro pares de hilos. Se utilizan los mismos pares de pines/hilos 1–2 y 3–6 que en 10BASE-T y 100BASE-T. Los pares restantes son el par en las posiciones 4 y 5 y el par en las posiciones 7 y 8. Esto se muestra en la Figura 7.</p>
 <figure id="__figura_7">
-<p><img alt="" justify="justify" src="../img/UD2_7.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_7.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 7. </span> Pares de pines y hilos usados en las conexiones 1000BASE-T y 10GBASE-T. Se usan los ocho hilos del cable.</p>
 </figcaption>
@@ -2073,21 +2102,21 @@
 <p>Una conexión típica de fibra óptica no usa un único cable, sino dos: uno para transmitir datos y otro para recibirlos. Estos cables se conectan a un transceptor Small Form-Factor Pluggable (SFP) insertado en un puerto SFP del dispositivo. Los transceptores SFP son modulares y deben comprarse por separado del propio dispositivo (y probablemente os sorprenderá lo caros que son estas cositas).</p>
 <p>La Figura 8 muestra un conmutador Cisco con un par de transceptores SFP: uno insertado en un puerto SFP y otro encima del conmutador. Observad que hay dos cables conectados al transceptor SFP, no uno. Al conectar dos dispositivos con cables de fibra óptica, es importante conectar los cables correctamente: el transmisor de un dispositivo debe conectarse al receptor del otro; de lo contrario, la comunicación no se producirá (algo parecido a seleccionar correctamente los cables straight-through/crossover cuando se conectan dispositivos que no admiten Auto MDI-X).</p>
 <figure id="__figura_8">
-<p><img alt="" justify="justify" src="../img/UD2_8.jpg" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_8.jpg" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 8. </span> Un conmutador Cisco con un transceptor SFP insertado en uno de sus puertos SFP. Se coloca un SFP adicional encima del conmutador.</p>
 </figcaption>
 </figure>
 <p>Como muestra la Figura 9, un cable de fibra óptica tiene varias capas. La cobertura exterior (4) y un refuerzo (3) sirven para proteger y contener los componentes internos. Una capa de revestimiento reflectante (2) ayuda a conducir la señal luminosa a lo largo del núcleo de vidrio (1). El núcleo es una fibra de vidrio muy fina, aunque su grosor depende del tipo de cable.</p>
 <figure id="__figura_9">
-<p><img alt="" justify="justify" src="../img/UD2_9.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_9.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 9. </span> La estructura típica de un cable de fibra óptica. Una cobertura exterior (4) y un buffer o material de refuerzo(3) que sirven para proteger y contener los componentes internos. Una capa de revestimiento reflectante (2) que ayuda a conducir la señal luminosa a lo largo del núcleo de vidrio (1).</p>
 </figcaption>
 </figure>
 <p>Todo tipo de cableado de fibra óptica puede transportar una señal a mayor distancia que el cableado de cobre, pero incluso dentro de la categoría de fibra óptica, la longitud máxima admitida puede variar mucho. Existen dos tipos principales de cableado de fibra óptica: fibra multimodo (MMF) y fibra monomodo (SMF). La Figura 10 muestra cómo viaja la luz a lo largo de los cables MMF y SMF.</p>
 <figure id="__figura_10">
-<p><img alt="" justify="justify" src="../img/UD2_10.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD2_10.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 10. </span> La luz viaja por un cable MMF en múltiples ángulos (modos), mientras que la luz viaja por los cables SMF en un solo ángulo.</p>
 </figcaption>
@@ -2181,10 +2210,10 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
       

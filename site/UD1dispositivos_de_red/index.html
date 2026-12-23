@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.0.71">
+      <meta name="generator" content="zensical-0.1.2">
     
     
       
@@ -33,7 +33,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e442bf79.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.ebb7f775.min.css">
       
         
           
@@ -166,9 +166,10 @@
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegación">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -220,9 +221,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Buscar">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
   <button type="button" class="md-search__button">
@@ -1203,6 +1205,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos de las LAN inalámbricas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../routers_y_rutas_estaticas/" class="md-nav__link">
         
   
@@ -1606,7 +1635,7 @@
 <h1 id="dispositivos-de-red">Dispositivos de red</h1>
 <p>Este capítulo ofrece una introducción general a las redes y a algunos de los distintos tipos de dispositivos que las componen. Tras ver qué es una red, examinaremos los clientes, los servidores, los conmutadores o switches, los routers y los cortafuegos o firewall. Veremos el papel básico de cada uno de estos tipos de dispositivos en una red, pero no entraremos en detalles sobre cómo realizan realmente estas funciones; todavía os quedan muchos temas por descubrir. Al final de este capítulo, seréis capaces de identificar cada uno de los dispositivos de red en la figura 1 y de explicar brevemente sus respectivas funciones.</p>
 <figure id="__figura_1">
-<p><img alt="" justify="justify" src="../img/UD1_1.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD1_1.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 1. </span> Una red de empresa que conecta varias oficinas a través de Internet.</p>
 </figcaption>
@@ -1637,7 +1666,7 @@
 <h3 id="21-clientes-y-servidores">2.1. Clientes y servidores</h3>
 <p>En primer lugar, vamos a ver los nodos que comparten recursos en una red: los clientes y los servidores. No podemos entender uno sin el otro, porque se definen por su relación mutua: un cliente es un dispositivo que accede a un servicio proporcionado por un servidor, y un servidor es un dispositivo que ofrece servicios a los clientes. La figura 2 muestra los iconos para clientes y servidores que usaremos a lo largo de este libro.</p>
 <figure id="__figura_2">
-<p><img alt="" justify="justify" src="../img/UD1_2.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD1_2.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 2. </span> Iconos de un ordenador de escritorio y un servidor de archivos. Estos iconos se utilizan habitualmente en los diagramas de red para representar clientes y servidores.</p>
 </figcaption>
@@ -1658,7 +1687,7 @@
 </ul>
 <p>Casi cualquier nodo puede ser a la vez servidor y cliente, según el contexto. Por ejemplo, en una red doméstica, es posible compartir archivos entre dispositivos. Podéis transferir un archivo de película desde un PC a otro PC de la red. En ese caso, el PC donde se encuentra el archivo es un servidor, y el PC que accede al archivo es un cliente. Si el archivo se compartiera en sentido contrario, los roles de servidor y cliente se invertirían. Y ambos PCs serían clientes cuando accedieran a sitios web a través de Internet. La figura 3 muestra una relación cliente-servidor entre dos PCs.</p>
 <figure id="__figura_3">
-<p><img alt="" justify="justify" src="../img/UD1_3.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD1_3.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 3. </span> Dos PCs de escritorio compartiendo un archivo. El PC de la izquierda funciona como cliente, y el de la derecha como servidor.</p>
 </figcaption>
@@ -1672,7 +1701,7 @@
 <h3 id="22-conmutadores">2.2. Conmutadores</h3>
 <p>Ampliemos la red conectando nuestros hosts finales a un conmutador, como en la figura 4.</p>
 <figure id="__figura_4">
-<p><img alt="" justify="justify" src="../img/UD1_4.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD1_4.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 4. </span> Tres hosts finales conectados a un conmutador.</p>
 </figcaption>
@@ -1687,7 +1716,7 @@
 <h3 id="23-routers">2.3. Routers</h3>
 <p>Hasta ahora, hemos conectado los hosts finales a un conmutador para permitir que se comuniquen entre sí. Los conmutadores proporcionan conectividad entre dispositivos dentro de una LAN, pero probablemente queramos que nuestros hosts finales también puedan comunicarse con redes externas. Por ejemplo, para que los hosts finales se comuniquen a través de Internet, necesitamos un dispositivo que proporcione conectividad entre LANs e Internet. Ese tipo de dispositivo se llama router. La figura 5 muestra cómo se usan los routers para conectar LANs a redes externas, como Internet.</p>
 <figure id="__figura_5">
-<p><img alt="" justify="justify" src="../img/UD1_5.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD1_5.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 5. </span> Dos LAN conectadas a Internet mediante un router en el borde de cada una.</p>
 </figcaption>
@@ -1705,7 +1734,7 @@
 <p>Los dispositivos de las dos LAN de la figura 5 son perfectamente capaces de comunicarse entre sí y con otros dispositivos a través de Internet. Sin embargo, al permitir que nuestros dispositivos se comuniquen por Internet, los exponemos a posibles riesgos de seguridad. Internet es una red pública muy amplia, y cualquiera puede conectarse a ella, con intenciones buenas o malas.</p>
 <p>Para proteger nuestras redes, debemos hacer uso de cortafuegos. La figura 6 muestra cómo los cortafuegos pueden proteger las redes al denegar ciertos tipos de tráfico de red.</p>
 <figure id="__figura_6">
-<p><img alt="" justify="justify" src="../img/UD1_6.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD1_6.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 6. </span> Un cortafuegos entre cada LAN e Internet protege la red. Se permite la comunicación entre las dos LAN, pero se deniega el tráfico malicioso procedente de un atacante.</p>
 </figcaption>
@@ -1794,10 +1823,10 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
       

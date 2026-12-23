@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.0.71">
+      <meta name="generator" content="zensical-0.1.2">
     
     
       
@@ -33,7 +33,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e442bf79.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.ebb7f775.min.css">
       
         
           
@@ -166,9 +166,10 @@
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegación">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -220,9 +221,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Buscar">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
   <button type="button" class="md-search__button">
@@ -1297,6 +1299,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos de las LAN inalámbricas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../routers_y_rutas_estaticas/" class="md-nav__link">
         
   
@@ -1950,7 +1979,7 @@
 <h3 id="31-las-capas-del-modelo-tcpip">3.1. Las capas del modelo TCP/IP</h3>
 <p>Cada capa del modelo TCP/IP proporciona una función esencial para que los ordenadores puedan comunicarse a través de una red. El objetivo final es que una aplicación en un ordenador pueda comunicarse con una aplicación en otro ordenador a través de una red; por ejemplo, el navegador web de un PC comunicándose con un servidor web. Figura 1 ilustra este proceso: un PC (PC1) accede a una página web alojada en un servidor (SRV1). A medida que examinemos cada capa del modelo TCP/IP en las páginas siguientes, veremos cómo las capas trabajan juntas para habilitar esta comunicación.</p>
 <figure id="__figura_1">
-<p><img alt="" justify="justify" src="../img/UD3_1.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD3_1.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 1. </span> Un navegador web en PC1 usa un protocolo de la Capa 7 (HTTPS) para solicitar una página web al servidor web que se ejecuta en SRV1. Las capas 2, 3 y 4 trabajan juntas para entregar el mensaje a la aplicación adecuada en SRV1. La capa 1 es el medio a través del cual ocurre la comunicación.</p>
 </figcaption>
@@ -1976,7 +2005,7 @@
 <p>PC1, R1, R2 y SRV1 son ejemplos de nombres de host. Un nombre de host es un nombre usado para identificar cada dispositivo de la red. El patrón de nombres que vamos a usar en este curso será PCX para los PCs, SWX para los conmutadores, RX para los routers y SRVX para los servidores.</p>
 </div>
 <figure id="__figura_2">
-<p><img alt="" justify="justify" src="../img/UD3_2.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD3_2.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 2. </span> Un mensaje enviado desde PC1 a SRV1 recorre tres saltos por la red: desde PC1 a R1, desde R1 a R2 y desde R2 a SRV1. En cada salto, el mensaje se direcciona a la dirección MAC del siguiente salto. Un mensaje que atraviese un conmutador no cuenta como salto.</p>
 </figcaption>
@@ -1990,7 +2019,7 @@
 <p>Acabamos de ver cómo se usa la Capa de enlace de datos para reenviar un mensaje de salto a salto hasta que llega al destino final. En cada salto, el mensaje se envía a la dirección MAC del siguiente salto. Sin embargo, aún necesitamos una forma de que el host de origen dirija el mensaje al host de destino final. Ese es el papel de la Capa de red: la entrega de extremo a extremo.</p>
 <p>El tipo de dirección usada en la Capa de red es la dirección de Protocolo de Internet (IP). Lo más probable es que ya hayáis oído hablar de las direcciones IP, aunque quizá no sepáis exactamente cómo funcionan. Vamos a verlas próximamente. La Figura 3 muestra cómo PC1 direcciona un mensaje a SRV1 indicando la dirección IP de SRV1. La dirección IP de destino del mensaje permanece igual a lo largo de todo el recorrido, mientras que la dirección MAC de destino cambia en cada salto.</p>
 <figure id="__figura_3">
-<p><img alt="" justify="justify" src="../img/UD3_3.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD3_3.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 3. </span> PC1 direcciona un mensaje a la dirección IP de SRV1. La Capa 3 es responsable de la entrega de extremo a extremo del mensaje, mientras que la Capa 2 es responsable de la entrega de salto a salto. La dirección MAC de destino del mensaje cambia en cada salto, pero la dirección IP de destino permanece igual durante todo el recorrido.</p>
 </figcaption>
@@ -2016,7 +2045,7 @@
 </div>
 <p>La Figura 4 ilustra este concepto. Las capas 2 y 3 trabajan juntas para entregar el mensaje de PC1 a SRV1, y la Capa 4 lo entrega al proceso de aplicación adecuado en SRV1. SRV1 es un servidor que ofrece varios servicios a los clientes de la red. Es un servidor DNS que convierte nombres de sitios web en direcciones IP para los clientes (esto es lo que pasa cuando escribís archlinux.org en el navegador, por ejemplo). También es un servidor web que usa HTTP y HTTPS para permitir que los clientes accedan a los sitios web que aloja. DNS, HTTP y HTTPS son protocolos de la Capa 7 (Capa de aplicación), y cada uno acepta mensajes usando un número de puerto de Capa 4 distinto.</p>
 <figure id="__figura_4">
-<p><img alt="" justify="justify" src="../img/UD3_4.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD3_4.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 4. </span> Las capas 2 y 3 trabajan juntas para entregar el mensaje de PC1 a SRV1. En la Capa 4, PC1 dirige el mensaje al puerto 443, que usa el protocolo HTTPS. Hay tres puertos abiertos en SRV1 (53, 80 y 443), por lo que aceptará mensajes dirigidos a cualquiera de ellos.</p>
 </figcaption>
@@ -2075,7 +2104,7 @@
 </ul>
 <p>Figura 5 ilustra el proceso de cinco pasos de encapsulación y transmisión.</p>
 <figure id="__figura_5">
-<p><img alt="" justify="justify" src="../img/UD3_5.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD3_5.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 5. </span> El proceso de cinco pasos de encapsulación y transmisión de datos: (1) el protocolo de la Capa de aplicación prepara algunos datos, (2) la Capa 4 encapsula los datos con una cabecera, (3) la Capa 3 encapsula los datos con una cabecera, (4) la Capa 2 encapsula los datos con una cabecera y un pie de página, y (5) el host transmite los bits por el medio físico, por ejemplo, a través de un cable UTP.</p>
 </figcaption>
@@ -2094,7 +2123,7 @@
 <li>La aplicación recibe y procesa los datos.</li>
 </ul>
 <figure id="__figura_6">
-<p><img alt="" justify="justify" src="../img/UD3_6.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD3_6.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 6. </span> El proceso de cinco pasos de recibir y desencapsular datos: (1) el host de destino recibe los bits (el mensaje), (2) la cabecera y el pie de página de la Capa 2 se inspeccionan y eliminan, (3) la cabecera de la Capa 3 se inspecciona y elimina, (4) la cabecera de la Capa 4 se inspecciona y elimina, y (5) los datos son recibidos y procesados por la aplicación.</p>
 </figcaption>
@@ -2114,7 +2143,7 @@
 </ul>
 <p>El contenido de cada PDU (todo lo encapsulado por la cabecera/pie de página de esa capa) se llama carga útil. Así, la carga útil de una trama es un paquete, la carga útil de un paquete es un segmento y la carga útil de un segmento es los datos de la aplicación. Figura 7 ilustra las distintas PDUs y sus cargas útiles.</p>
 <figure id="__figura_7">
-<p><img alt="" justify="justify" src="../img/UD3_7.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD3_7.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 7. </span> Los datos de la aplicación encapsulados en una cabecera de la Capa 4 forman un segmento (L4PDU); un segmento encapsulado en una cabecera de la Capa 3 forma un paquete (L3PDU); y un paquete encapsulado en una cabecera/pie de página de la Capa 2 forma una trama (L2PDU). El contenido encapsulado de cada PDU es su carga útil.</p>
 </figcaption>
@@ -2137,7 +2166,7 @@
 </ul>
 <p>Figura 8 ilustra estas interacciones entre capas adyacentes de diferentes capas en el mismo ordenador (en el Host A y en el Host B), así como las interacciones entre capas iguales entre distintos ordenadores que se comunican entre sí (entre el Host A y el Host B).</p>
 <figure id="__figura_8">
-<p><img alt="" justify="justify" src="../img/UD3_8.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/UD3_8.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 8. </span> Cada capa de un host proporciona servicios para la capa superior; esto se llama interacción entre capas adyacentes. Cuando dos hosts se comunican, cada capa de un host se comunica con la misma capa del otro host; esto se llama interacción entre capas iguales.</p>
 </figcaption>
@@ -2235,10 +2264,10 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
       

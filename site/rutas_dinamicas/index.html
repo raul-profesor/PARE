@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="zensical-0.0.71">
+      <meta name="generator" content="zensical-0.1.2">
     
     
       
@@ -33,7 +33,7 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.e442bf79.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.ebb7f775.min.css">
       
         
           
@@ -166,9 +166,10 @@
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegación">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -220,9 +221,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Buscar">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
   <button type="button" class="md-search__button">
@@ -1037,6 +1039,33 @@
     
   
   Enrutamiento intervlan
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos de las LAN inalámbricas
 
     
   </span>
@@ -1880,7 +1909,7 @@
 <p>La imagen siguiente muestra un ejemplo del funcionamiento de los protocolos de enrutamiento. R1, R2 y R3 utilizan un protocolo de enrutamiento para intercambiar mensajes, informándose mutuamente de sus redes conocidas. Cada router utilizará esta información para crear su tabla de enrutamiento, sin necesidad de que un administrador configure manualmente las rutas.</p>
 <p>Cada router utilizará esta información para crear su tabla de enrutamiento.</p>
 <figure id="__figura_1">
-<p><img alt="" justify="justify" src="../img/routing_dinamico1.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico1.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 1. </span> R1, R2 y R3 utilizan un protocolo de enrutamiento para compartir información de enrutamiento. </p>
 </figcaption>
@@ -1893,7 +1922,7 @@
 <h3 id="11-adaptabilidad">1.1. Adaptabilidad</h3>
 <p>Las rutas estáticas, como su nombre indica, son estáticas e inmutables; no pueden reaccionar a los cambios en la red. Si una ruta deja de ser válida debido a un fallo de hardware en uno de los routers de la ruta, la ruta estática no se ajustará automáticamente para encontrar una ruta alternativa. La imagen de más abajo muestra un ejemplo: el enlace R2-R3 se cae debido a un fallo de hardware. Esto hace que R3 elimine su ruta a 192.168.30.0/24 de su tabla de enrutamiento; ya no puede acceder a la dirección IP del siguiente salto. Sin embargo, R1 desconoce el fallo del enlace. Como resultado, R1 mantiene su ruta a 192.168.30.0/24 a través de R2 en su tabla de enrutamiento, aunque ya no sea una ruta válida para llegar al destino.</p>
 <figure id="__figura_2">
-<p><img alt="" justify="justify" src="../img/routing_dinamico2.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico2.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 2. </span> La ruta estática en R1 no puede adaptarse a un cambio en la red. (1) Una falla de hardware provoca la caída del enlace R2-R3. (2) R2 elimina su ruta a 192.168.30.0/24 porque ya no puede alcanzar el siguiente salto. (3) R1, sin percatarse de la falla de hardware, deja su ruta a 192.168.30.0/24 a través de R2 en su tabla de enrutamiento, a pesar de la existencia de una ruta alternativa.</p>
 </figcaption>
@@ -1904,7 +1933,7 @@
 </div>
 <p>Dado que la ruta de R1 a 192.168.30.0/24 a través de R2 permanece en su tabla de enrutamiento, continuará reenviando paquetes destinados a hosts en la red 192.168.30.0/24 a R2. R2 no tiene otra opción que descartar los paquetes, ya que no tiene una ruta a 192.168.30.0/24 en su tabla de enrutamiento. La imagen muestra cómo el enrutamiento dinámico soluciona esto; permite a R1 adaptarse automáticamente al cambio de red, insertando una nueva ruta al destino en su tabla de enrutamiento.</p>
 <figure id="__figura_3">
-<p><img alt="" justify="justify" src="../img/routing_dinamico3.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico3.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 3. </span> El enrutamiento dinámico permite que los routers se adapten a los cambios en la red calculando automáticamente nuevas rutas. (1) Una falla de hardware provoca la caída del enlace R2-R3. (2) R2 elimina su ruta a 192.168.30.0/24 a través de R3 y agrega una nueva ruta con R1 como siguiente salto. (3) R1 elimina su ruta a través de R2 y agrega una nueva ruta con R4 como siguiente salto.</p>
 </figcaption>
@@ -1917,7 +1946,7 @@
 <h3 id="12-escalabilidad">1.2. Escalabilidad</h3>
 <p>Otra ventaja importante del enrutamiento dinámico es la escalabilidad. Si bien el enrutamiento estático puede ser práctico para redes pequeñas, se vuelve cada vez más complejo e inmanejable a medida que la red crece. Por otro lado, los protocolos de enrutamiento dinámico se escalan fácilmente para admitir redes muy grandes y complejas. En la imagen se muestra una red de seis routers, cada uno conectado a una LAN que contiene varias subredes. Además, dos routers tienen conexiones a un ISP. Esta es una red bastante simple, pero incluso en una red de este tamaño, configurar manualmente rutas estáticas a cada destino en cada router no es muy práctico. Una opción más sencilla es habilitar un protocolo de enrutamiento en cada router y permitir que compartan la información de enrutamiento entre ellos.</p>
 <figure id="__figura_4">
-<p><img alt="" justify="justify" src="../img/routing_dinamico4.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico4.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 4. </span> Configurar rutas estáticas a cada destino en cada router, incluso en una red bastante pequeña como esta, no es práctico; consumiría mucho tiempo y sería propenso a errores humanos.</p>
 </figcaption>
@@ -1931,14 +1960,14 @@
 </div>
 <p>La imagen de abajo muestra la diferencia entre los IGP y los EGP. Cada organización del diagrama utiliza un IGP para intercambiar información de enrutamiento dentro de su organización, pero un EGP para intercambiar información de enrutamiento con otras organizaciones.</p>
 <figure id="__figura_5">
-<p><img alt="" justify="justify" src="../img/routing_dinamico5.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico5.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 5. </span> Los IGP se utilizan para intercambiar información de enrutamiento con routers del mismo sistema autónomo (conectados con líneas continuas). Los EGP se utilizan para intercambiar información de enrutamiento con routers de un sistema autónomo diferente (conectados con líneas discontinuas).</p>
 </figcaption>
 </figure>
 <p>La siguiente imagen enumera los protocolos de enrutamiento más utilizados en la actualidad. Además de clasificarse como IGP o EGP, los protocolos de enrutamiento pueden clasificarse por tipo de algoritmo, que describe cómo los routers comparten información y calculan rutas.</p>
 <figure id="__figura_6">
-<p><img alt="" justify="justify" src="../img/routing_dinamico6.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico6.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 6. </span> Los cinco protocolos de enrutamiento de uso común en la actualidad. Los IGP se pueden clasificar como de vector-distancia o de estado de enlace. Los dos IGP de vector-distancia son RIP y EIGRP. Los dos IGP de estado de enlace son OSPF e IS-IS. El único protocolo de puerta de enlace exterior en uso actualmente, el Protocolo de Puerta de Enlace Fronterizo (Border Gateway Protocol), utiliza un algoritmo de vector-ruta.</p>
 </figcaption>
@@ -1953,7 +1982,7 @@ Protocolos de vector de distancia</p>
 </div>
 <p>Los routers que utilizan un protocolo de vector-distancia comparten información sobre sus redes conocidas y las métricas para acceder a ellas. Las métricas son un concepto similar al costo raíz de STP. Mientras que el costo raíz de STP mide la eficiencia de una ruta al puente raíz, una métrica mide la eficiencia de una ruta a la red de destino. La siguiente figura muestra cómo un router obtiene información de una red de destino (LAN A) con un protocolo de enrutamiento de vector-distancia. R1 obtiene información de LAN A a través de dos vecinos: R2 y R5. Dado que la ruta a través de R5 tiene una métrica menor, R1 la inserta en su tabla de enrutamiento; es preferible un valor de métrica menor.</p>
 <figure id="__figura_7">
-<p><img alt="" justify="justify" src="../img/routing_dinamico7.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico7.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 7. </span> Los routers comparten información de enrutamiento con un protocolo de enrutamiento por vector de distancia. R1 obtiene información de la LAN A de R2 y R5, pero inserta la ruta a través de R5 en su tabla de enrutamiento debido al menor valor de la métrica.</p>
 </figcaption>
@@ -1964,7 +1993,7 @@ Protocolos de vector de distancia</p>
 </div>
 <p>La característica clave de los protocolos de enrutamiento por vector de distancia es que cada router no tiene un mapa completo de la red; para cada red de destino que aprende, solo conoce la métrica y el router del siguiente salto. Usando el ejemplo de la figura, R1 sabe que para llegar a la LAN A, puede reenviar paquetes a R2, cuya métrica es 2, o a R5, cuya métrica es 1; desconoce los detalles de la red más allá de R2 y R5, como se muestra a continuación:</p>
 <figure id="__figura_8">
-<p><img alt="" justify="justify" src="../img/routing_dinamico8.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico8.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 8. </span> R1 obtiene información de la LAN A a través de R2 y R5 y selecciona una ruta basándose en esa información. R1 desconoce los detalles de la red más allá de R2 y R5.</p>
 </figcaption>
@@ -1977,7 +2006,7 @@ Protocolos de vector de distancia</p>
 <p>Al igual que los protocolos de enrutamiento por vector de distancia, existen dos protocolos principales de enrutamiento de estado de enlace en uso actualmente: Sistema Intermedio a Sistema Intermedio (IS-IS) y Open Shortest Path First (OSPF), ambos protocolos estándar de la industria. IS-IS se utiliza con mayor frecuencia en redes de proveedores de servicios (como las redes de ISP) y no lo abordaremos en detalle aquí. OSPF sí lo abordaremos con detalle más adelante.</p>
 <p>Al utilizar un protocolo de enrutamiento de estado de enlace, cada router crea un mapa de conectividad de la red. Para que todos los routers puedan crear su propio mapa de conectividad, cada uno comparte información sobre sus enlaces conectados y su estado (subredes conectadas, costo métrico, etc.); de ahí el nombre "estado de enlace". Esta información no solo se comparte con los routers vecinos directamente conectados, sino con todos los routers de la red, para que todos puedan crear el mismo mapa de conectividad. Cada router utiliza este mapa de la red para calcular la mejor ruta a cada destino. La figura de abajo muestra este concepto: el R1 crea un mapa de conectividad y lo utiliza para calcular una ruta a la LAN A.</p>
 <figure id="__figura_9">
-<p><img alt="" justify="justify" src="../img/routing_dinamico9.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico9.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 9. </span> R1 construye un mapa de conectividad de la red y lo utiliza para calcular una ruta a LAN A.</p>
 </figcaption>
@@ -1991,7 +2020,7 @@ Protocolos de vector de distancia</p>
 <p>En las redes modernas, solo se utiliza ampliamente un único EGP: el Protocolo de Puerta de Enlace de Frontera (BGP). BGP utiliza un algoritmo de vector de ruta para calcular rutas. Al igual que los dos tipos de algoritmos IGP, el nombre de vector de ruta nos da una pista sobre cómo funciona BGP. La ruta es la serie de sistemas autónomos que un paquete recorrerá a lo largo de su ruta hacia su destino; por ejemplo, podría pasar por dos ISP diferentes antes de llegar al Sistema Autónomo de destino.</p>
 <p>La Figura  muestra la lógica de vector de ruta: los paquetes del R1 a destinos en la Empresa B viajarán a través de los ISP A y B y luego llegarán a la Empresa B. El R1 conoce esta ruta comunicándose con el ISP A mediante BGP. En lugar de tomar decisiones de enrutamiento basadas en la serie de routers individuales por los que viajarán los paquetes, BGP toma decisiones de enrutamiento basadas en la serie de sistemas autónomos por los que viajarán (cada AS probablemente consta de varios routers).</p>
 <figure id="__figura_10">
-<p><img alt="" justify="justify" src="../img/routing_dinamico10.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico10.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 10. </span> La ruta de R1 a la Empresa B pasa por el ISP A y el ISP B y luego llega a la Empresa B. La lógica de vector de ruta es de AS a AS, en lugar de router a router.</p>
 </figcaption>
@@ -2039,7 +2068,7 @@ Protocolos de vector de distancia</p>
 </table>
 <p>La siguiente figura muestra un ejemplo de selección de ruta en una red de routers que utilizan OSPF para compartir información de enrutamiento. El R1 utiliza su mapa de conectividad para calcular las posibles rutas para llegar a 192.168.3.0/24 y selecciona la mejor ruta para su tabla de enrutamiento.</p>
 <figure id="__figura_11">
-<p><img alt="" justify="justify" src="../img/routing_dinamico11.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico11.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 11. </span> R1 inserta la mejor ruta a 192.168.3.0/24 en su tabla de enrutamiento. (1) R1 calcula las posibles rutas a 192.168.3.0/24. La ruta a través de R3 tiene una métrica de 2 y la ruta a través de R2 tiene una métrica de 4. (2) R1 selecciona la ruta a través de R3 debido a su métrica más baja y la inserta en su tabla de enrutamiento.</p>
 </figcaption>
@@ -2113,7 +2142,7 @@ Protocolos de vector de distancia</p>
 <p>Debido a la fórmula que EIGRP utiliza para calcular las métricas, los valores de las métricas de las rutas EIGRP tienden a ser bastante altos en comparación con los de las rutas RIP y OSPF. Si bien la métrica de esta ruta es 3584 (debido a que el R1 y el destino solo están separados por unos pocos routers), no es raro que la métrica de las rutas EIGRP se encuentre entre decenas y cientos de miles.</p>
 </div>
 <figure id="__figura_12">
-<p><img alt="" justify="justify" src="../img/routing_dinamico12.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico12.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 12. </span> El R1 usa AD para seleccionar la ruta que ingresa a la tabla de enrutamiento. (1) El R1 aprende dos rutas a 10.0.0.0/24: vía EIGRP (métrica 3584) y vía OSPF (métrica 4). (2) El AD de EIGRP (90) es menor que el de OSPF (110), por lo que el R1 inserta la ruta EIGRP en su tabla de enrutamiento. Los valores de las métricas son irrelevantes en este caso.</p>
 </figcaption>
@@ -2135,7 +2164,7 @@ Protocolos de vector de distancia</p>
 <p>De forma predeterminada, se puede utilizar un máximo de cuatro rutas al mismo destino para el enrutamiento ECMP.</p>
 </div>
 <figure id="__figura_13">
-<p><img alt="" justify="justify" src="../img/routing_dinamico13.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico13.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 13. </span> Ejemplo de ECMP. El R1 aprende dos rutas a 10.0.0.0/24: una de R2 y otra de R4. Ambas rutas se aprenden mediante OSPF y tienen una métrica de 4. Por lo tanto, el R1 inserta ambas rutas en la tabla de enrutamiento; esto equilibrará la carga del tráfico entre ambas rutas.
 Un ejemplo de enrutamiento ECMP. (1) R1 aprende dos rutas a 10.0.0.0/24 a través de OSPF con la misma métrica: una de R2 y una de R4. (2) R1 inserta ambas rutas en su tabla de enrutamiento; equilibrará la carga del tráfico utilizando las dos rutas.</p>
@@ -2145,7 +2174,7 @@ Un ejemplo de enrutamiento ECMP. (1) R1 aprende dos rutas a 10.0.0.0/24 a travé
 <p>De forma predeterminada, las rutas estáticas tienen un AD de 1 y, por lo tanto, se prefieren a las rutas aprendidas mediante un protocolo de enrutamiento dinámico. Sin embargo, en algunos casos, podría ser conveniente configurar una ruta estática como respaldo, que solo se incluya en la tabla de enrutamiento si se pierde la ruta principal (aprendida mediante un protocolo de enrutamiento). Esta es la función de las rutas estáticas flotantes.</p>
 <p>Una ruta estática flotante es una ruta estática configurada con un AD mayor que el valor predeterminado de 1 para que sea menos preferida. Por ejemplo, para que una ruta estática sea menos preferida que una ruta OSPF al mismo destino, debe configurarse con un AD mayor que 110 (el AD de OSPF). Para configurar una ruta estática flotante, simplemente se añade el valor de AD al final del comando. Por ejemplo, se puede configurar una ruta estática recursiva flotante con el comando <code>ip route destination-network netmask next-hop ad</code>. La Figura 17.14 muestra un ejemplo en el que se configura una ruta estática con un AD de 111 para que sea menos preferida que una ruta aprendida mediante OSPF.</p>
 <figure id="__figura_14">
-<p><img alt="" justify="justify" src="../img/routing_dinamico14.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico14.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 14. </span> Una ruta estática flotante es menos preferida que una ruta OSPF al mismo destino.</p>
 </figcaption>
@@ -2195,7 +2224,7 @@ Consideremos el siguiente ejemplo. R1 aprende las siguientes rutas mediante conf
 <p>La razón es que las cuatro rutas tienen destinos diferentes. Aunque comparten la misma dirección de red de destino (203.0.113.0), todas tienen longitudes de prefijo diferentes y, por lo tanto, se consideran destinos diferentes. No es necesario compararlas; R1 las insertará todas en la tabla de enrutamiento.</p>
 <p>Cabe destacar que las cuatro subredes del ejemplo se superponen, como se muestra en la figura de abajo. Las subredes /25, /26 y /27 se encuentran dentro de la subred /24. Sin embargo, al crear la tabla de enrutamiento, se consideran redes de destino diferentes y, por lo tanto, se insertarán en ella.</p>
 <figure id="__figura_15">
-<p><img alt="" justify="justify" src="../img/routing_dinamico15.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico15.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 15. </span> Las cuatro rutas del ejemplo se superponen. 203.0.113.0/24 incluye 203.0.113.0–.255, 203.0.113.0/25 incluye 203.0.113.0–.127, 203.0.113.0/26 incluye 203.0.113.0–.63 y 203.0.113.0/27 incluye 203.0.113.0–.31. Sin embargo, IOS las considera rutas a diferentes destinos e insertará las cuatro rutas en la tabla de enrutamiento.</p>
 </figcaption>
@@ -2263,7 +2292,7 @@ Consideremos el siguiente ejemplo. R1 aprende las siguientes rutas mediante conf
 <p>OSPF utiliza áreas para dividir lógicamente la red. Por ahora, solo especificaremos el área 0 en el comando de red.</p>
 </div>
 <figure id="__figura_16">
-<p><img alt="" justify="justify" src="../img/routing_dinamico16.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico16.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 16. </span> Activación de OSPF en las interfaces de un router con el comando network. El comando utiliza una máscara comodín, que parece una máscara de red invertida.</p>
 </figcaption>
@@ -2281,7 +2310,7 @@ Consideremos el siguiente ejemplo. R1 aprende las siguientes rutas mediante conf
 </span></code></pre></div>
 <p>En estos dos ejemplos, se utiliza una máscara comodín de 0.0.0.3, que equivale a una máscara de red /30 (255.255.255.252) con los bits invertidos. La figura de abajo lo demuestra: todos los bits 1 de la máscara de red 255.255.255.252 son 0 en la máscara comodín 0.0.0.3 y viceversa.</p>
 <figure id="__figura_17">
-<p><img alt="" justify="justify" src="../img/routing_dinamico17.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico17.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 17. </span> Máscara de red A /30 (255.255.255.252) y su máscara comodín equivalente (0.0.0.3). Los bits 1 en la máscara de red son 0 en la máscara comodín y viceversa.</p>
 </figcaption>
@@ -2361,7 +2390,7 @@ Consideremos el siguiente ejemplo. R1 aprende las siguientes rutas mediante conf
 </ul>
 <p>En los tres comandos <code>network</code> que analizamos, se utilizó la dirección de red (la parte del host de todos los 0) de cada interfaz y la máscara comodín equivalente a la máscara de red de cada interfaz. Sin embargo, es importante destacar que el comando <code>network</code> es flexible: siempre que los bits correspondientes coincidan entre la dirección IP del <code>network</code> y la dirección IP de la interfaz (los indicados por un bit 0 en la máscara comodín), OSPF se activará en la interfaz. La siguiente imagen  muestra una forma diferente de activar OSPF en las interfaces del R1, esta vez utilizando solo dos comandos <code>network</code>.</p>
 <figure id="__figura_18">
-<p><img alt="" justify="justify" src="../img/routing_dinamico18.png" text-align:="text-align:" /></p>
+<p><img alt="" justify src="../img/routing_dinamico18.png" text-align: /></p>
 <figcaption>
 <p><span class="caption-prefix">Figura 18. </span> Activación de OSPF en las interfaces de R1 con dos comandos de red. El primer comando activa OSPF en las interfaces G0/0 y G0/1 de R1, y el segundo en G0/2.</p>
 </figcaption>
@@ -2511,10 +2540,10 @@ Consideremos el siguiente ejemplo. R1 aprende las siguientes rutas mediante conf
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.instant","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.expand","navigation.path","toc.follow","navigation.top","content.footnote.tooltips"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      <script src="../assets/javascripts/bundle.3cb411a8.min.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
       
